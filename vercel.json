@@ -2,33 +2,6 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/", "destination": "/pages/index.html" },
-    { "source": "/home2", "destination": "/pages/home2.html" },
-    { "source": "/about", "destination": "/pages/about.html" },
-    { "source": "/contact", "destination": "/pages/contact.html" },
-    { "source": "/properties", "destination": "/pages/properties.html" },
-    { "source": "/property-detail", "destination": "/pages/property-detail.html" },
-    { "source": "/projects", "destination": "/pages/projects.html" },
-    { "source": "/blog", "destination": "/pages/blog.html" },
-    { "source": "/login", "destination": "/pages/login.html" },
-    { "source": "/register", "destination": "/pages/register.html" },
-    { "source": "/dashboard", "destination": "/pages/dashboard.html" },
-    { "source": "/coming-soon", "destination": "/pages/coming-soon.html" },
-    { "source": "/client-dashboard", "destination": "/pages/client-dashboard.html" },
-    { "source": "/client-properties", "destination": "/pages/client-properties.html" },
-    { "source": "/client-payments", "destination": "/pages/client-payments.html" },
-    { "source": "/client-documents", "destination": "/pages/client-documents.html" },
-    { "source": "/client-visits", "destination": "/pages/client-visits.html" },
-    { "source": "/client-settings", "destination": "/pages/client-settings.html" },
-    { "source": "/admin-dashboard", "destination": "/pages/admin-dashboard.html" },
-    { "source": "/admin-properties", "destination": "/pages/admin-properties.html" },
-    { "source": "/admin-customers", "destination": "/pages/admin-customers.html" },
-    { "source": "/admin-transactions", "destination": "/pages/admin-transactions.html" },
-    { "source": "/admin-tickets", "destination": "/pages/admin-tickets.html" },
-    { "source": "/admin-settings", "destination": "/pages/admin-settings.html" },
-    { "source": "/404", "destination": "/pages/404.html" }
-  ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/pages/404.html", "status": 404 }
+    { "source": "/:page", "destination": "/pages/:page.html" }
   ]
 }
