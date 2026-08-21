@@ -62,8 +62,8 @@
 [data-theme="dark"] .section-title { color: var(--text-dark); }
 [data-theme="dark"] .section-title span,
 [data-theme="dark"] .section-title.white span,
-[data-theme="dark"] .page-hero h1 span,
-[data-theme="dark"] .cta-title span { color: var(--primary); }
+[data-theme="dark"] .page-hero h1 span { color: var(--primary); }
+[data-theme="dark"] .cta-title span { color: #171412; }
 [data-theme="dark"] .section-subtitle,
 [data-theme="dark"] .property-location,
 [data-theme="dark"] .property-spec,
