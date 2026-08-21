@@ -1,0 +1,83 @@
+/* BuildSpace - Dark Mode Stylesheet */
+[data-theme="dark"] {
+  --bg-white: #171412;
+  --bg-light: #1f1a16;
+  --bg-soft: #27211d;
+  --bg-section1: #171412;
+  --bg-section2: #1f1a16;
+  --bg-section3: #110e0c;
+  --bg-section4: #27211d;
+  --bg-section5: #110e0c;
+  --bg-section6: #1f1a16;
+  --bg-section7: #171412;
+  --bg-section8: #27211d;
+  --bg-section9: #1f1a16;
+  --bg-section10: #110e0c;
+  --text-dark: #fdfbf8;
+  --text-medium: #d6cbbd;
+  --text-light: #a89c90;
+  --text-muted: #8a7e72;
+  --border-light: #362e28;
+  --border-medium: #4a4139;
+  --border-dark: #706256;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,0.7);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.6);
+}
+[data-theme="dark"] #navbar { background: rgba(23,20,18,0.97); border-bottom-color: rgba(255,255,255,0.06); }
+[data-theme="dark"] .nav-link { color: rgba(253,251,248,0.7); }
+[data-theme="dark"] .nav-link:hover, [data-theme="dark"] .nav-link.active { color: var(--primary-light); background: rgba(203,173,141,0.15); }
+[data-theme="dark"] .nav-dropdown { background: #1f1a16; border-color: var(--border-light); }
+[data-theme="dark"] .nav-dropdown a { color: rgba(253,251,248,0.7); }
+[data-theme="dark"] .hero { background: linear-gradient(135deg, #110e0c 0%, #171412 60%, #1f1a16 100%); }
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .property-card,
+[data-theme="dark"] .blog-card,
+[data-theme="dark"] .testimonial-card,
+[data-theme="dark"] .value-card,
+[data-theme="dark"] .why-feature,
+[data-theme="dark"] .contact-form-card,
+[data-theme="dark"] .filter-sidebar,
+[data-theme="dark"] .dash-stat-card,
+[data-theme="dark"] .dash-table-card,
+[data-theme="dark"] .dashboard-header { background: #1f1a16; border-color: var(--border-light); }
+[data-theme="dark"] .search-field select,
+[data-theme="dark"] .search-field input,
+[data-theme="dark"] .form-control { background: #27211d; border-color: var(--border-medium); color: var(--text-dark); }
+[data-theme="dark"] .search-tab { color: rgba(253,251,248,0.6); background: #27211d; }
+[data-theme="dark"] .filter-btn { background: #27211d; border-color: var(--border-light); color: rgba(253,251,248,0.7); }
+[data-theme="dark"] .hero-stats-bar { background: #1f1a16; border-color: var(--border-light); }
+[data-theme="dark"] .property-name,
+[data-theme="dark"] .blog-title,
+[data-theme="dark"] .team-name,
+[data-theme="dark"] .value-title,
+[data-theme="dark"] .timeline-title,
+[data-theme="dark"] .stat-info .num,
+[data-theme="dark"] .dash-stat-num,
+[data-theme="dark"] .dash-card-header h3,
+[data-theme="dark"] .dashboard-header h2 { color: var(--text-dark); }
+[data-theme="dark"] .section-title { color: var(--text-dark); }
+[data-theme="dark"] .section-title span,
+[data-theme="dark"] .section-title.white span,
+[data-theme="dark"] .page-hero h1 span,
+[data-theme="dark"] .cta-title span { color: var(--primary); }
+[data-theme="dark"] .section-subtitle,
+[data-theme="dark"] .property-location,
+[data-theme="dark"] .property-spec,
+[data-theme="dark"] .stat-info .label,
+[data-theme="dark"] .blog-excerpt,
+[data-theme="dark"] .testimonial-text,
+[data-theme="dark"] .value-desc,
+[data-theme="dark"] .timeline-desc,
+[data-theme="dark"] .dash-stat-label { color: var(--text-light); }
+[data-theme="dark"] .theme-toggle { background: #27211d; border-color: var(--border-light); color: var(--text-dark); }
+[data-theme="dark"] .footer-bottom-links a, [data-theme="dark"] .footer-bottom p { color: rgba(253,251,248,0.35); }
+[data-theme="dark"] .dash-table thead th { background: #27211d; color: rgba(253,251,248,0.6); }
+[data-theme="dark"] .dash-table tbody td { border-color: var(--border-light); color: var(--text-light); }
+[data-theme="dark"] .dash-table tbody tr:hover { background: #27211d; }
+[data-theme="dark"] .map-placeholder { background: linear-gradient(135deg, #27211d, #1f1a16); }
+[data-theme="dark"] .progress-bar { background: #27211d; }
+[data-theme="dark"] .page-hero { background: linear-gradient(135deg, #110e0c 0%, #171412 100%); }

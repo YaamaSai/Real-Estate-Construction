@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – BuildSpace | 12+ Years of Real Estate Excellence</title>
+  <meta name="description" content="Learn about BuildSpace's 12+ year journey of building premium real estate across India. Meet our leadership team, discover our values, and understand our commitment to quality." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .mission-vision-card { background:var(--bg-white);border-radius:var(--radius-md);padding:36px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);position:relative;overflow:hidden;transition:all 0.3s; }
+    .mission-vision-card::before { content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--gold));border-radius:0; }
+    .mission-vision-card:hover { transform:translateY(-5px);box-shadow:var(--shadow-hover); }
+    .milestone-card { background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-md);padding:28px;text-align:center;transition:all 0.3s; }
+    .milestone-card:hover { background:rgba(255,255,255,0.14);transform:translateY(-5px); }
+    .milestone-card .num { font-family:var(--font-heading);font-size:2.5rem;font-weight:800;color:var(--gold-light); }
+    .milestone-card .label { font-size:14px;color:rgba(255,255,255,0.75);margin-top:6px;font-weight:500; }
+    .cert-badge { background:var(--bg-white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-sm);transition:all 0.3s; }
+    .cert-badge:hover { transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary-light); }
+    .cert-badge i { font-size:32px;color:var(--primary);margin-bottom:10px;display:block; }
+    .cert-badge .cert-name { font-size:13px;font-weight:700;color:var(--text-dark); }
+    .cert-badge .cert-year { font-size:11px;color:var(--text-muted);margin-top:3px; }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" aria-label="BuildSpace Home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="brand-name">BuildSpace</span>
+        <span class="brand-tagline">Building Better Futures</span>
+      </div>
+    </a>
+
+    <!-- Desktop nav menu (original position - DO NOT TOUCH) -->
+    <ul class="nav-menu" id="nav-menu" role="menubar">
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link active" role="menuitem">Home <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li class="nav-item" role="none"><a href="about.html" class="nav-link" role="menuitem">About Us</a></li>
+      <li class="nav-item" role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+      <li class="nav-item" role="none"><a href="properties.html" class="nav-link" role="menuitem">Properties</a></li>
+      <li class="nav-item" role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
+      <li class="nav-item" role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link" role="menuitem">Dashboard <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="client-dashboard.html">Client Dashboard</a>
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Desktop nav-actions (original - DO NOT TOUCH) -->
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+      <button class="theme-toggle" id="rtl-toggle" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size: 13px; font-weight: 600;">
+        RTL
+      </button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="nav-login-btn">
+        <i class="fas fa-user"></i> Login
+      </a>
+      <a href="dashboard.html" class="btn btn-outline btn-sm" style="display:none;" id="dash-link">
+        <i class="fas fa-grid-2"></i> Dashboard
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile slide-in drawer (hidden on desktop) -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-header">
+      <span class="nav-drawer-title">Menu</span>
+      <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="nav-drawer-menu">
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" onclick="document.getElementById('drawer-home-submenu').classList.toggle('open'); this.classList.toggle('open')">
+          Home <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-home-submenu">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-home" style="margin-right:8px;"></i>Home 1</a></li>
+          <li><a href="home2.html" class="nav-link"><i class="fas fa-building" style="margin-right:8px;"></i>Home 2</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="properties.html" class="nav-link">Properties</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" id="drawer-dash-toggle">
+          Dashboard <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-dash-submenu">
+          <li><a href="client-dashboard.html" class="nav-link"><i class="fas fa-user-circle" style="margin-right:8px;"></i>Client Dashboard</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-shield-halved" style="margin-right:8px;"></i>Admin Dashboard</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-mobile-actions">
+      <div class="nav-mobile-btns">
+        <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon-mobile"></i>
+        </button>
+        <button class="theme-toggle" id="rtl-toggle-mobile" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size:13px;font-weight:600;">
+          RTL
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-mobile-login" id="nav-login-btn-mobile">
+          <i class="fas fa-user"></i> Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+</nav>
+
+<!-- SECTION 1: PAGE HERO -->
+<section class="page-hero" aria-label="About Us Hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="badge badge-white mb-6"><i class="fas fa-building-columns"></i> Our Story</div>
+      <h1 class="mt-4">About <span>BuildSpace</span></h1>
+      <p>Building Better Futures for Families Across India Since 2012. We are more than a real estate company – we are architects of dreams and creators of extraordinary living experiences.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span class="current">About Us</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: COMPANY STORY -->
+<section style="padding:var(--space-24) 0;background:var(--bg-white);" aria-label="Our Story">
+  <div class="container">
+    <div class="about-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+      <div class="fade-in-left">
+        <div class="badge badge-primary"><i class="fas fa-book-open"></i> Our Journey</div>
+        <h2 class="section-title mt-4">From a Small Office to <span>India's Trusted Builder</span></h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-medium);line-height:1.8;margin-bottom:32px;">Founded in 2012, BuildSpace has grown from a 500 sq.ft office into one of South India's most respected developers. Over the past 12+ years, we have successfully completed 250+ projects across major cities. What sets us apart is our unwavering commitment to transparency, timely delivery, and exceptional after-sales service.</p>
+        <div class="about-buttons" style="display:flex;gap:16px;">
+          <a href="contact.html" class="btn btn-primary" id="about-contact-btn"><i class="fas fa-phone"></i> Schedule a Meeting</a>
+          <a href="projects.html" class="btn btn-outline" id="about-projects-btn">View Our Projects</a>
+        </div>
+      </div>
+      <div class="fade-in-right" style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&q=100" alt="BuildSpace team in a modern office" style="width:100%;height:500px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-xl);" loading="lazy" />
+        <div class="about-badge-left" style="position:absolute;bottom:30px;left:-30px;background:var(--bg-section-dark);border-radius:16px;padding:24px;color:#fff;box-shadow:var(--shadow-lg);min-width:200px;">
+          <div style="font-family:var(--font-heading);font-size:2.5rem;font-weight:800;color:var(--gold-light);line-height:1;">2012</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-top:6px;">Year Founded</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px;">Hyderabad, India</div>
+        </div>
+        <div class="about-badge-right" style="position:absolute;top:30px;right:-20px;background:var(--bg-white);border-radius:14px;padding:20px;box-shadow:var(--shadow-lg);text-align:center;">
+          <div style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:var(--primary);">500+</div>
+          <div style="font-size:13px;color:var(--text-light);">Expert Team Members</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: MISSION, VISION, VALUES -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Mission Vision Values">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-compass"></i> Our Foundation</div>
+      <h2 class="section-title mt-4">Mission, Vision & <span>Core Values</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">The guiding principles that have shaped our company and continue to drive every decision we make.</p>
+    </div>
+
+    <div class="about-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;">
+      <div class="mission-vision-card fade-in delay-1">
+        <div style="width:60px;height:60px;background:rgba(26,60,46,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i class="fas fa-bullseye" style="font-size:26px;color:var(--primary);"></i></div>
+        <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;color:var(--text-dark);margin-bottom:14px;">Our Mission</h3>
+        <p style="color:var(--text-medium);line-height:1.8;font-size:15px;">To deliver exceptional real estate developments that enhance quality of life, exceed customer expectations, and create lasting value for all stakeholders through innovative design, superior construction quality, and unwavering integrity in every project we undertake.</p>
+      </div>
+      <div class="mission-vision-card fade-in delay-2">
+        <div style="width:60px;height:60px;background:rgba(201,168,76,0.12);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i class="fas fa-eye" style="font-size:26px;color:var(--gold-dark);"></i></div>
+        <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;color:var(--text-dark);margin-bottom:14px;">Our Vision</h3>
+        <p style="color:var(--text-medium);line-height:1.8;font-size:15px;">To become India's most trusted and innovative real estate development company by 2030, recognized for our transformative projects, sustainable construction practices, technological integration, and our commitment to building communities that people are proud to call home.</p>
+      </div>
+      <div class="mission-vision-card fade-in delay-3">
+        <div style="width:60px;height:60px;background:rgba(59,130,246,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i class="fas fa-heart" style="font-size:26px;color:#3b82f6;"></i></div>
+        <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;color:var(--text-dark);margin-bottom:14px;">Our Promise</h3>
+        <p style="color:var(--text-medium);line-height:1.8;font-size:15px;">Every family that trusts us with the responsibility of building their dream home receives our absolute commitment to quality, honesty, and excellence. We stand behind our work with a 2-year post-possession warranty and dedicated after-sales support that lasts a lifetime.</p>
+      </div>
+    </div>
+
+    <!-- Core Values block removed to save vertical space -->
+  </div>
+</section>
+
+<!-- SECTION 4: STATS / MILESTONES -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section-dark);" aria-label="Company Milestones">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-white"><i class="fas fa-chart-line"></i> By The Numbers</div>
+      <h2 class="section-title white mt-4">Our <span>Milestones</span></h2>
+      <div class="section-divider center" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div>
+      <p class="section-subtitle white">Numbers that reflect our dedication, hard work, and the trust placed in us by thousands of customers over the years.</p>
+    </div>
+
+    <div class="about-grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;">
+      <div class="milestone-card fade-in delay-1">
+        <div class="num"><span data-count="12" data-suffix="+">12+</span></div>
+        <div class="label">Years of Excellence</div>
+      </div>
+      <div class="milestone-card fade-in delay-2">
+        <div class="num"><span data-count="250" data-suffix="+">250+</span></div>
+        <div class="label">Projects Completed</div>
+      </div>
+      <div class="milestone-card fade-in delay-3">
+        <div class="num"><span data-count="5000" data-suffix="+">5000+</span></div>
+        <div class="label">Happy Families</div>
+      </div>
+      <div class="milestone-card fade-in delay-4">
+        <div class="num"><span data-count="20" data-suffix="+">20+</span></div>
+        <div class="label">Prime Locations</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: LEADERSHIP TEAM -->
+<section style="padding:var(--space-24) 0;background:var(--bg-white);" aria-label="Leadership Team">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-users"></i> Leadership Team</div>
+      <h2 class="section-title mt-4">Meet the <span>Visionaries</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">Our experienced leadership team brings together decades of expertise in real estate, construction, finance, technology, and customer experience.</p>
+    </div>
+
+    <div class="about-grid-4-team" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px;">
+      <div class="team-card fade-in delay-1" style="text-align:center;">
+        <div class="team-card-img" style="height:260px;">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1920&q=100" alt="Rajiv Nair - CEO & Founder" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <h4 style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:4px;margin-top:16px;">Rajiv Nair</h4>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px;">Founder & CEO</p>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.6;">25+ years in real estate. IIT Bombay graduate with MBA from IIM Ahmedabad. Visionary behind BuildSpace's growth strategy.</p>
+      </div>
+      <div class="team-card fade-in delay-2" style="text-align:center;">
+        <div class="team-card-img" style="height:260px;">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1920&q=100" alt="Meena Krishnamurthy - COO" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <h4 style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:4px;margin-top:16px;">Meena Krishnamurthy</h4>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px;">Chief Operations Officer</p>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.6;">18+ years in construction management. Expert in project delivery optimization, quality control, and process automation.</p>
+      </div>
+      <div class="team-card fade-in delay-3" style="text-align:center;">
+        <div class="team-card-img" style="height:260px;">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=1920&q=100" alt="Arjun Mehta - CFO" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <h4 style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:4px;margin-top:16px;">Arjun Mehta</h4>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px;">Chief Financial Officer</p>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.6;">CA, CFA with 20+ years in real estate finance. Manages ₹2000+ Cr portfolio. Expert in structured finance and REIT strategies.</p>
+      </div>
+      <div class="team-card fade-in delay-4" style="text-align:center;">
+        <div class="team-card-img" style="height:260px;">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1920&q=100" alt="Kavya Reddy - CTO" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <h4 style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:4px;margin-top:16px;">Kavya Reddy</h4>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px;">Chief Technology Officer</p>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.6;">IIT Madras alumni. Leads BuildSpace's digital transformation, PropTech innovations, and customer dashboard platform development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: OUR JOURNEY TIMELINE -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Company Timeline">
+  <div class="container">
+    <div class="about-grid-2-align-top" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start;">
+      <div class="fade-in-left">
+        <div class="badge badge-primary"><i class="fas fa-history"></i> Our Timeline</div>
+        <h2 class="section-title mt-4">12 Years of <span>Building Dreams</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle mb-8">A decade-plus journey of growth, innovation, and an unwavering commitment to excellence in every project we deliver.</p>
+
+        <div class="timeline">
+          <div class="timeline-item fade-in delay-1">
+            <div class="timeline-year">2012</div>
+            <h4 class="timeline-title">Foundation of BuildSpace</h4>
+            <p class="timeline-desc">Founded in Hyderabad with 5 employees and one residential project. First apartment complex delivered with 100% customer satisfaction rating.</p>
+          </div>
+          <div class="timeline-item fade-in delay-2">
+            <div class="timeline-year">2015</div>
+            <h4 class="timeline-title">ISO Certification & Expansion</h4>
+            <p class="timeline-desc">Achieved ISO 9001:2015 certification. Expanded to Bengaluru market. Team grew to 100+ members. Completed 25 projects milestone.</p>
+          </div>
+          <div class="timeline-item fade-in delay-3">
+            <div class="timeline-year">2017</div>
+            <h4 class="timeline-title">IGBC Green Building Status</h4>
+            <p class="timeline-desc">Became South India's first developer with IGBC Gold certification for sustainable construction. Launched first smart home-enabled project.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="fade-in-right">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920&q=100" alt="Construction site progress aerial view" style="width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-xl);margin-bottom:24px;" loading="lazy" />
+        <div class="about-grid-2-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:var(--bg-white);border-radius:12px;padding:20px;border:1px solid var(--border-light);box-shadow:var(--shadow-sm);text-align:center;">
+            <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">₹3500 Cr</div>
+            <div style="font-size:13px;color:var(--text-light);margin-top:4px;">Current Project Value</div>
+          </div>
+          <div style="background:var(--bg-white);border-radius:12px;padding:20px;border:1px solid var(--border-light);box-shadow:var(--shadow-sm);text-align:center;">
+            <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">8 Cities</div>
+            <div style="font-size:13px;color:var(--text-light);margin-top:4px;">Pan-India Presence</div>
+          </div>
+          <div style="background:var(--bg-section-dark);border-radius:12px;padding:20px;text-align:center;">
+            <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--gold-light);">15M sq.ft</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:4px;">Total Constructed Area</div>
+          </div>
+          <div style="background:var(--gold);border-radius:12px;padding:20px;text-align:center;">
+            <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:#fff;">30+</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.85);margin-top:4px;">Industry Awards Won</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: CERTIFICATIONS & PARTNERS -->
+<section style="padding:var(--space-24) 0;background:var(--bg-white);" aria-label="Certifications">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-certificate"></i> Accreditations</div>
+      <h2 class="section-title mt-4">Certifications & <span>Accreditations</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">Our commitment to quality and compliance is validated by prestigious certifications from leading regulatory and certification bodies.</p>
+    </div>
+    <div class="about-grid-6" style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:48px;">
+      <div class="cert-badge fade-in delay-1"><i class="fas fa-building-shield"></i><div class="cert-name">RERA Registered</div><div class="cert-year">All Projects</div></div>
+      <div class="cert-badge fade-in delay-2"><i class="fas fa-medal"></i><div class="cert-name">ISO 9001:2015</div><div class="cert-year">Quality Mgmt</div></div>
+      <div class="cert-badge fade-in delay-3"><i class="fas fa-leaf"></i><div class="cert-name">IGBC Gold</div><div class="cert-year">Green Building</div></div>
+      <div class="cert-badge fade-in delay-4"><i class="fas fa-fire-extinguisher"></i><div class="cert-name">Fire NOC</div><div class="cert-year">All Projects</div></div>
+      <div class="cert-badge fade-in delay-5"><i class="fas fa-hard-hat"></i><div class="cert-name">CREDAI Member</div><div class="cert-year">Since 2013</div></div>
+      <div class="cert-badge fade-in delay-1"><i class="fas fa-handshake"></i><div class="cert-name">NAREDCO</div><div class="cert-year">Approved</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: SUSTAINABILITY COMMITMENT -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section-dark);" aria-label="Sustainability">
+  <div class="container">
+    <div class="about-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+      <div class="fade-in-left">
+        <div class="badge badge-white"><i class="fas fa-seedling"></i> Green Commitment</div>
+        <h2 class="section-title white mt-4">Building for a <span>Sustainable Tomorrow</span></h2>
+        <div class="section-divider" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:24px;">At BuildSpace, sustainability is not just a buzzword – it is a fundamental principle that guides every project we undertake. We are committed to reducing our environmental footprint while creating healthier, more energy-efficient homes for our customers.</p>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:32px;">Our IGBC Gold-rated green buildings feature solar panels, rainwater harvesting systems, LED lighting, low-VOC paints, organic waste converters, and extensive green cover that reduces the urban heat island effect.</p>
+        <div class="about-grid-2-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-solar-panel" style="font-size:22px;color:var(--gold-light);"></i>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Solar Powered</div><div style="font-size:12px;color:rgba(255,255,255,0.6);">All common areas</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-droplet" style="font-size:22px;color:var(--gold-light);"></i>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Rainwater Harvest</div><div style="font-size:12px;color:rgba(255,255,255,0.6);">Zero water wastage</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-car-electric" style="font-size:22px;color:var(--gold-light);"></i>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">EV Charging</div><div style="font-size:12px;color:rgba(255,255,255,0.6);">All new projects</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-recycle" style="font-size:22px;color:var(--gold-light);"></i>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Waste Management</div><div style="font-size:12px;color:rgba(255,255,255,0.6);">Segregation & composting</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-right">
+        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1920&q=100" alt="Green sustainable building with solar panels and garden" style="width:100%;height:500px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-xl);" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: AWARDS & RECOGNITION -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Awards">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-trophy"></i> Recognition</div>
+      <h2 class="section-title mt-4">Awards & <span>Recognition</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">Nationally and internationally recognized for excellence in construction quality, design innovation, and customer satisfaction.</p>
+    </div>
+    <div class="about-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;">
+      <div style="background:var(--bg-white);border-radius:16px;padding:28px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);display:flex;gap:20px;align-items:flex-start;transition:all 0.3s;" class="fade-in delay-1">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-trophy" style="font-size:24px;color:#fff;"></i></div>
+        <div><h4 style="font-weight:700;color:var(--text-dark);margin-bottom:6px;">Best Developer of the Year 2024</h4><p style="font-size:13px;color:var(--text-light);">National Real Estate Awards – South India Category for delivering exceptional residential projects with highest customer satisfaction scores.</p></div>
+      </div>
+      <div style="background:var(--bg-white);border-radius:16px;padding:28px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);display:flex;gap:20px;align-items:flex-start;transition:all 0.3s;" class="fade-in delay-2">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-medal" style="font-size:24px;color:#fff;"></i></div>
+        <div><h4 style="font-weight:700;color:var(--text-dark);margin-bottom:6px;">Green Building Excellence 2023</h4><p style="font-size:13px;color:var(--text-light);">IGBC Annual Awards for Best Sustainable Residential Development. Recognized for pioneering eco-friendly construction practices in Telangana.</p></div>
+      </div>
+      <div style="background:var(--bg-white);border-radius:16px;padding:28px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);display:flex;gap:20px;align-items:flex-start;transition:all 0.3s;" class="fade-in delay-3">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-star" style="font-size:24px;color:#fff;"></i></div>
+        <div><h4 style="font-weight:700;color:var(--text-dark);margin-bottom:6px;">PropTech Innovation Award 2023</h4><p style="font-size:13px;color:var(--text-light);">India PropTech Summit – recognized for building India's most advanced real-time construction tracking and customer management platform.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: CTA -->
+<section class="cta-section" aria-label="About Us CTA">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="badge badge-white mb-6"><i class="fas fa-handshake"></i> Partner With Us</div>
+      <h2 class="cta-title mt-4">Let's Build <span>Your Dream Together</span></h2>
+      <p class="cta-desc">Whether you're a first-time homebuyer, an experienced investor, or an NRI looking for the perfect Indian property – BuildSpace is your trusted partner every step of the way.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="properties.html" class="btn btn-gold btn-lg" id="about-explore-btn"><i class="fas fa-search"></i> Explore Properties</a>
+        <a href="contact.html" class="btn btn-outline-white btn-lg" id="about-contact-cta-btn"><i class="fas fa-calendar"></i> Book Free Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer aria-label="Footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo"><div class="nav-logo-icon"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg></div><div class="nav-logo-text"><span class="brand-name">BuildSpace</span><span class="brand-tagline" style="color:rgba(255,255,255,0.5);">Building Better Futures</span></div></div>
+        <p class="footer-desc">India's trusted real estate construction company with 12+ years of excellence, 250+ projects delivered, and 5000+ happy families across 20+ prime locations.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div><h4 class="footer-widget-title">Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="properties.html">Properties</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a></div></div>
+      <div><h4 class="footer-widget-title">Properties</h4><div class="footer-links"><a href="properties.html">Apartments</a><a href="properties.html">Villas</a><a href="properties.html">Plots</a><a href="properties.html">Commercial</a><a href="properties.html">Penthouses</a><a href="properties.html">NRI Properties</a></div></div>
+      <div><h4 class="footer-widget-title">Contact</h4><div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>Plot No. 45, Jubilee Hills, Hyderabad – 500033</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@buildspace.in</span></div><div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon–Sat: 9AM–7PM</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 BuildSpace. All Rights Reserved. RERA Reg. No: P02400003456</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Sitemap</a></div></div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

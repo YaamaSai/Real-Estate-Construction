@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – BuildSpace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
+    
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f8f7f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        border-top: 12px solid #8c1c1c;
+    }
+    
+    .login-container {
+      display: flex;
+      width: 100%;
+      max-width: 1150px;
+      min-height: 600px;
+      height: auto;
+      background: var(--bg-white);
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      margin: 20px 20px;
+    }
+    
+    /* Left Side - Image */
+    .login-left {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=100') center/cover no-repeat;
+      position: relative;
+      display: none;
+    }
+    @media (min-width: 992px) {
+      .login-left {
+        display: block;
+      }
+    }
+    .login-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10,37,25,0.85), rgba(10,37,25,0.3));
+    }
+    .login-quote {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      right: 40px;
+      color: #fff;
+    }
+    
+    /* Right Side - Form */
+    .login-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 460px;
+      background: transparent;
+      padding: 20px 40px;
+      border: none;
+      box-shadow: none;
+    }
+    
+    .login-box h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .login-box p.subtitle {
+      color: var(--text-medium);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .password-wrapper {
+      position: relative;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s;
+    }
+    .eye-btn:hover {
+      color: #cca876;
+    }
+    [dir="rtl"] .eye-btn {
+      right: auto;
+      left: 14px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text-dark);
+      transition: all 0.3s;
+      font-size: 13px;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
+      outline: none;
+    }
+    
+    .forgot-link {
+      font-size: 13px;
+      color: #cca876;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.3s;
+    }
+    .forgot-link:hover {
+      opacity: 0.8;
+    }
+    
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      background: #cca876;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(204, 168, 118, 0.3);
+    }
+    
+    .social-login {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .social-login p {
+      position: relative;
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .social-login p::before, .social-login p::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 25%;
+      height: 1px;
+      background: var(--border-light);
+    }
+    .social-login p::before { left: 0; }
+    .social-login p::after { right: 0; }
+    
+        .social-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn-social-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-white);
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-social-circle:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-dark);
+      transform: translateY(-2px);
+    }
+    
+    .signup-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text-medium);
+    }
+    .signup-link a {
+      color: #cca876;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+
+<!-- ==================== SIGNUP SECTION ==================== -->
+<div class="login-container">
+    <div class="auth-top-bar">
+
+            <div style="display: flex; gap: 12px;">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <button class="theme-toggle" id="rtl-toggle" aria-label="Toggle RTL layout" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">
+                    RTL
+                </button>
+            </div>
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width: 28px; height: 28px; fill: #cca876;">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+                <span style="color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 0.5px;">BuildSpace</span>
+            </a>
+            </div>
+
+    <div class="login-left fade-in">
+        <div class="login-quote">
+            <div style="display: inline-block; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px; color: rgba(255,255,255,0.9); font-weight: 600;">Join The Community</div>
+            <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 16px; font-family: 'Playfair Display', serif;">Create Account</h2>
+            <p style="font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.7; max-width: 400px;">Sign up today to start saving your favorite properties, scheduling site visits, and receiving priority access to our latest premium listings.</p>
+        </div>
+    </div>
+    
+    <div class="login-right fade-in delay-2">
+        <div class="login-box">
+            <h1>Sign Up</h1>
+            <p class="subtitle">Please fill in your details to get started.</p>
+            
+            <form onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" placeholder="John Doe" required />
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="john@example.com" required />
+                </div>
+                
+                <div style="display: flex; gap: 16px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control" placeholder="••••••••" required />
+                            <button type="button" class="eye-btn" aria-label="Toggle password visibility" onclick="togglePassword(this)">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Confirm</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control" placeholder="••••••••" required />
+                            <button type="button" class="eye-btn" aria-label="Toggle password visibility" onclick="togglePassword(this)">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 24px; margin-top: 4px;">
+                    <input type="checkbox" id="terms" required style="accent-color: #cca876; width: 16px; height: 16px; cursor: pointer; border: 1px solid var(--border-medium); border-radius: 4px; margin-top: 2px;" />
+                    <label for="terms" style="font-size: 13px; color: var(--text-medium); cursor: pointer; user-select: none; line-height: 1.5;">I agree to the <a href="#" style="color: #cca876; text-decoration: none; font-weight: 600;">Terms & Conditions</a> and Privacy Policy</label>
+                </div>
+                
+                <button type="submit" class="btn-login">Create Account <i class="fas fa-arrow-right" style="margin-left: 4px; font-size: 14px;"></i></button>
+            </form>
+            
+            <div class="social-login" style="margin-top: 20px;">
+                <p>Or sign up with</p>
+                <div class="social-btns">
+                    <button class="btn-social-circle" aria-label="Sign up with Google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button class="btn-social-circle" aria-label="Sign up with Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="btn-social-circle" aria-label="Sign up with Apple">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="signup-link">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script>
+function togglePassword(btn) {
+    const input = btn.previousElementSibling;
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+</body>
+</html>

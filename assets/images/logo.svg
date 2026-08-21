@@ -1,0 +1,21 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground foundation line -->
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <!-- Left Tower (Forest Green) -->
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <!-- Center Tower (Gold) -->
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <!-- Right Tower (Forest Green) -->
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  
+  <!-- Window Cutouts -->
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>

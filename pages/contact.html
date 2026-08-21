@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – BuildSpace | Get in Touch with Our Property Experts</title>
+  <meta name="description" content="Contact BuildSpace for property enquiries, site visit bookings, home loan assistance, and more. Reach us at +91 98765 43210 or visit our Hyderabad office." />
+  <link rel="stylesheet" href="../assets/css/style.css" /><link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .office-card { background:var(--bg-white);border-radius:16px;padding:28px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);transition:all 0.3s; }
+    .office-card:hover { box-shadow:var(--shadow-hover);transform:translateY(-5px); }
+    .faq-item { border:1px solid var(--border-light);border-radius:12px;overflow:hidden;margin-bottom:12px; }
+    .faq-question { padding:18px 22px;font-weight:600;font-size:15px;color:var(--text-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--bg-white);transition:background 0.2s; }
+    .faq-question:hover { background:var(--bg-section2); }
+    .faq-question.open { color:var(--primary);background:#f0f7f0; }
+    .faq-answer { padding:0 22px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s; }
+    .faq-answer.open { max-height:300px;padding:16px 22px; }
+    .faq-answer p { font-size:14px;color:var(--text-medium);line-height:1.7; }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" aria-label="BuildSpace Home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="brand-name">BuildSpace</span>
+        <span class="brand-tagline">Building Better Futures</span>
+      </div>
+    </a>
+
+    <!-- Desktop nav menu (original position - DO NOT TOUCH) -->
+    <ul class="nav-menu" id="nav-menu" role="menubar">
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link active" role="menuitem">Home <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li class="nav-item" role="none"><a href="about.html" class="nav-link" role="menuitem">About Us</a></li>
+      <li class="nav-item" role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+      <li class="nav-item" role="none"><a href="properties.html" class="nav-link" role="menuitem">Properties</a></li>
+      <li class="nav-item" role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
+      <li class="nav-item" role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link" role="menuitem">Dashboard <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="client-dashboard.html">Client Dashboard</a>
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Desktop nav-actions (original - DO NOT TOUCH) -->
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+      <button class="theme-toggle" id="rtl-toggle" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size: 13px; font-weight: 600;">
+        RTL
+      </button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="nav-login-btn">
+        <i class="fas fa-user"></i> Login
+      </a>
+      <a href="dashboard.html" class="btn btn-outline btn-sm" style="display:none;" id="dash-link">
+        <i class="fas fa-grid-2"></i> Dashboard
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile slide-in drawer (hidden on desktop) -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-header">
+      <span class="nav-drawer-title">Menu</span>
+      <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="nav-drawer-menu">
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" onclick="document.getElementById('drawer-home-submenu').classList.toggle('open'); this.classList.toggle('open')">
+          Home <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-home-submenu">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-home" style="margin-right:8px;"></i>Home 1</a></li>
+          <li><a href="home2.html" class="nav-link"><i class="fas fa-building" style="margin-right:8px;"></i>Home 2</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="properties.html" class="nav-link">Properties</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" id="drawer-dash-toggle">
+          Dashboard <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-dash-submenu">
+          <li><a href="client-dashboard.html" class="nav-link"><i class="fas fa-user-circle" style="margin-right:8px;"></i>Client Dashboard</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-shield-halved" style="margin-right:8px;"></i>Admin Dashboard</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-mobile-actions">
+      <div class="nav-mobile-btns">
+        <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon-mobile"></i>
+        </button>
+        <button class="theme-toggle" id="rtl-toggle-mobile" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size:13px;font-weight:600;">
+          RTL
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-mobile-login" id="nav-login-btn-mobile">
+          <i class="fas fa-user"></i> Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+</nav>
+
+<!-- SECTION 1: PAGE HERO -->
+<section class="page-hero" aria-label="Contact Hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="badge badge-white mb-6"><i class="fas fa-headset"></i> We're Here to Help</div>
+      <h1 class="mt-4">Get In <span>Touch</span></h1>
+      <p>Whether you're buying your first home or expanding your investment portfolio, our expert team is ready to guide you. Reach out – we'd love to hear from you.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span class="current">Contact Us</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: QUICK CONTACT CARDS -->
+<section style="padding:var(--space-12) 0;background:var(--bg-white);margin-top:-40px;position:relative;z-index:10;" aria-label="Quick Contact">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <a href="tel:+919876543210" style="background:var(--bg-white);border-radius:14px;padding:24px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-md);transition:all 0.3s;display:block;text-decoration:none;" class="fade-in delay-1" id="cq-phone">
+        <div style="width:52px;height:52px;background:rgba(26,60,46,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i class="fas fa-phone" style="font-size:22px;color:var(--primary);"></i></div>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:4px;font-size:15px;">Call Us</h4>
+        <p style="font-size:14px;color:var(--primary);font-weight:600;">+91 98765 43210</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Mon–Sat, 9AM–7PM</p>
+      </a>
+      <a href="mailto:info@buildspace.in" style="background:var(--bg-white);border-radius:14px;padding:24px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-md);transition:all 0.3s;display:block;text-decoration:none;" class="fade-in delay-2" id="cq-email">
+        <div style="width:52px;height:52px;background:rgba(201,168,76,0.12);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i class="fas fa-envelope" style="font-size:22px;color:var(--gold-dark);"></i></div>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:4px;font-size:15px;">Email Us</h4>
+        <p style="font-size:14px;color:var(--primary);font-weight:600;">info@buildspace.in</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Reply within 2 hours</p>
+      </a>
+      <a href="https://wa.me/919876543210" style="background:var(--bg-white);border-radius:14px;padding:24px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-md);transition:all 0.3s;display:block;text-decoration:none;" class="fade-in delay-3" id="cq-whatsapp">
+        <div style="width:52px;height:52px;background:rgba(37,211,102,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i class="fab fa-whatsapp" style="font-size:22px;color:#25d366;"></i></div>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:4px;font-size:15px;">WhatsApp</h4>
+        <p style="font-size:14px;color:#25d366;font-weight:600;">+91 98765 43210</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Instant messaging</p>
+      </a>
+      <div style="background:var(--bg-white);border-radius:14px;padding:24px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-md);" class="fade-in delay-4">
+        <div style="width:52px;height:52px;background:rgba(59,130,246,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i class="fas fa-location-dot" style="font-size:22px;color:#3b82f6;"></i></div>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:4px;font-size:15px;">Visit Office</h4>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;">Jubilee Hills, Hyderabad</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">All weekdays & Saturday</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CONTACT FORM & INFO -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Contact Form">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:flex-start;">
+      <!-- Form -->
+      <div class="contact-form-card fade-in-left">
+        <div class="section-header" style="margin-bottom:32px;">
+          <div class="badge badge-primary"><i class="fas fa-paper-plane"></i> Send a Message</div>
+          <h2 class="section-title mt-4">Let's Start a <span>Conversation</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Fill out the form below and one of our property experts will get back to you within 2 business hours.</p>
+        </div>
+        <form data-validate id="contact-main-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-fname">First Name <span class="required">*</span></label>
+              <input type="text" id="cf-fname" class="form-control" placeholder="Rajesh" required />
+              <div class="form-error"><i class="fas fa-circle-exclamation"></i> First name is required.</div>
+            </div>
+            <div class="form-group">
+              <label for="cf-lname">Last Name <span class="required">*</span></label>
+              <input type="text" id="cf-lname" class="form-control" placeholder="Kumar" required />
+              <div class="form-error"><i class="fas fa-circle-exclamation"></i> Last name is required.</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="cf-email" class="form-control" placeholder="rajesh@email.com" required />
+              <div class="form-error"><i class="fas fa-circle-exclamation"></i> Valid email required.</div>
+            </div>
+            <div class="form-group">
+              <label for="cf-phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="cf-phone" class="form-control" placeholder="+91 98765 43210" required />
+              <div class="form-error"><i class="fas fa-circle-exclamation"></i> Valid phone required.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-interest">I'm Interested In</label>
+            <select id="cf-interest" class="form-control">
+              <option>Buying a Property</option>
+              <option>Renting a Property</option>
+              <option>Property Investment</option>
+              <option>Commercial Space</option>
+              <option>NRI Investment</option>
+              <option>Schedule Site Visit</option>
+              <option>Home Loan Assistance</option>
+              <option>Other Enquiry</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-budget">Budget Range</label>
+              <select id="cf-budget" class="form-control">
+                <option>Any Budget</option>
+                <option>₹20L – ₹50L</option>
+                <option>₹50L – ₹1Cr</option>
+                <option>₹1Cr – ₹3Cr</option>
+                <option>₹3Cr – ₹5Cr</option>
+                <option>₹5Cr+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cf-location">Preferred Location</label>
+              <select id="cf-location" class="form-control">
+                <option>Any Location</option>
+                <option>HITEC City</option>
+                <option>Gachibowli</option>
+                <option>Jubilee Hills</option>
+                <option>Banjara Hills</option>
+                <option>Kompally</option>
+                <option>Shadnagar</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Your Message <span class="required">*</span></label>
+            <textarea id="cf-message" class="form-control" placeholder="Tell us more about what you're looking for... (property type, specific requirements, timeline, etc.)" required rows="5"></textarea>
+            <div class="form-error"><i class="fas fa-circle-exclamation"></i> Message is required.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <input type="checkbox" id="cf-agree" style="width:16px;height:16px;accent-color:var(--primary);" />
+            <label for="cf-agree" style="font-size:13px;color:var(--text-medium);cursor:pointer;">I agree to the <a href="#" style="color:var(--primary);">Privacy Policy</a> and <a href="#" style="color:var(--primary);">Terms of Use</a>. I consent to being contacted by BuildSpace.</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="cf-submit" style="width:100%;justify-content:center;">
+            <i class="fas fa-paper-plane"></i> Send Enquiry
+          </button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="fade-in-right">
+        <div class="contact-info-card" style="margin-bottom:20px;">
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:24px;">Contact Information</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+            <div class="contact-info-text">
+              <div class="label">Corporate Office</div>
+              <div class="value">Plot No. 45, Jubilee Hills,<br>Hyderabad – 500033, Telangana</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-info-text">
+              <div class="label">Phone Numbers</div>
+              <div class="value">+91 98765 43210 (Sales)<br>+91 90000 12345 (Support)</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-info-text">
+              <div class="label">Email Addresses</div>
+              <div class="value">info@buildspace.in<br>sales@buildspace.in</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-info-text">
+              <div class="label">Working Hours</div>
+              <div class="value">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 4:00 PM</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.12);margin-top:16px;padding-top:20px;">
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Follow Us</div>
+            <div style="display:flex;gap:10px;">
+              <a href="#" style="width:38px;height:38px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.75);font-size:15px;transition:all 0.2s;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" style="width:38px;height:38px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.75);font-size:15px;transition:all 0.2s;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" style="width:38px;height:38px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.75);font-size:15px;transition:all 0.2s;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" style="width:38px;height:38px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.75);font-size:15px;transition:all 0.2s;" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="background:var(--bg-white);border-radius:14px;padding:24px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);">
+          <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:16px;font-size:15px;">Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#" class="btn btn-primary btn-sm" id="cta-book-visit" style="justify-content:flex-start;"><i class="fas fa-calendar-check"></i> Book Site Visit</a>
+            <a href="#" class="btn btn-outline btn-sm" id="cta-brochure" style="justify-content:flex-start;"><i class="fas fa-file-pdf"></i> Download Brochure</a>
+            <a href="#" class="btn btn-outline btn-sm" id="cta-virtual-tour" style="justify-content:flex-start;"><i class="fas fa-vr-cardboard"></i> Take Virtual Tour</a>
+            <a href="dashboard.html" class="btn btn-outline btn-sm" id="cta-dashboard" style="justify-content:flex-start;"><i class="fas fa-grid-2"></i> Customer Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: GOOGLE MAPS -->
+<section style="padding:var(--space-16) 0;background:var(--bg-white);" aria-label="Location Map">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-map-location-dot"></i> Find Us</div>
+      <h2 class="section-title mt-4">Visit Our <span>Experience Center</span></h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="map-container fade-in" style="margin-top:36px;" id="property-map"></div>
+  </div>
+</section>
+
+<!-- SECTION 5: OFFICE LOCATIONS -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Office Locations">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-buildings"></i> Our Offices</div>
+      <h2 class="section-title mt-4">We're Present <span>Pan-India</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">Visit any of our regional offices for a personalized consultation with our expert property advisors.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;">
+      <div class="office-card fade-in delay-1">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:44px;height:44px;background:rgba(26,60,46,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-building" style="color:var(--primary);font-size:18px;"></i></div>
+          <div><div style="font-weight:700;color:var(--text-dark);font-size:16px;">Hyderabad HQ</div><div style="font-size:12px;color:var(--text-muted);">Corporate Office</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text-medium);line-height:1.7;margin-bottom:14px;">Plot No. 45, Road No. 12, Jubilee Hills, Hyderabad – 500033, Telangana</p>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-phone" style="color:var(--primary);width:16px;"></i> +91 98765 43210</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-envelope" style="color:var(--primary);width:16px;"></i> hyd@buildspace.in</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:16px;"><i class="fas fa-clock" style="color:var(--primary);width:16px;"></i> Mon–Sat: 9AM–7PM</div>
+        <a href="#" class="btn btn-outline btn-sm" id="dir-hyd">Get Directions <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="office-card fade-in delay-2">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:44px;height:44px;background:rgba(26,60,46,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-building" style="color:var(--primary);font-size:18px;"></i></div>
+          <div><div style="font-weight:700;color:var(--text-dark);font-size:16px;">Bengaluru Office</div><div style="font-size:12px;color:var(--text-muted);">South India Branch</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text-medium);line-height:1.7;margin-bottom:14px;">3rd Floor, Embassy Golf Links Business Park, Whitefield, Bengaluru – 560066, Karnataka</p>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-phone" style="color:var(--primary);width:16px;"></i> +91 80000 12345</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-envelope" style="color:var(--primary);width:16px;"></i> blr@buildspace.in</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:16px;"><i class="fas fa-clock" style="color:var(--primary);width:16px;"></i> Mon–Sat: 9AM–7PM</div>
+        <a href="#" class="btn btn-outline btn-sm" id="dir-blr">Get Directions <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="office-card fade-in delay-3">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:44px;height:44px;background:rgba(26,60,46,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-building" style="color:var(--primary);font-size:18px;"></i></div>
+          <div><div style="font-weight:700;color:var(--text-dark);font-size:16px;">Mumbai Office</div><div style="font-size:12px;color:var(--text-muted);">West India Branch</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text-medium);line-height:1.7;margin-bottom:14px;">14th Floor, One BKC, Bandra Kurla Complex, Mumbai – 400051, Maharashtra</p>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-phone" style="color:var(--primary);width:16px;"></i> +91 22000 43210</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:6px;"><i class="fas fa-envelope" style="color:var(--primary);width:16px;"></i> mum@buildspace.in</div>
+        <div style="font-size:13px;color:var(--text-medium);margin-bottom:16px;"><i class="fas fa-clock" style="color:var(--primary);width:16px;"></i> Mon–Sat: 9AM–7PM</div>
+        <a href="#" class="btn btn-outline btn-sm" id="dir-mum">Get Directions <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: SITE VISIT BOOKING -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section-dark);" aria-label="Book Site Visit">
+  <div class="container">
+    <div class="contact-site-visit-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+      <div class="fade-in-left">
+        <div class="badge badge-white"><i class="fas fa-car"></i> Free Site Visit</div>
+        <h2 class="section-title white mt-4">Book a <span>Free Site Visit</span></h2>
+        <div class="section-divider" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:28px;">Experience our properties in person. Our property consultants will personally guide you through the site, explain the amenities, legal aspects, and payment options. We offer complimentary cab pickup from your location.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:12px;align-items:center;"><div style="width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-car" style="color:var(--gold-light);"></i></div><span style="color:rgba(255,255,255,0.85);font-size:14px;">Complimentary cab pickup from your location</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><div style="width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-user-tie" style="color:var(--gold-light);"></i></div><span style="color:rgba(255,255,255,0.85);font-size:14px;">Dedicated property consultant assigned</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><div style="width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-coffee" style="color:var(--gold-light);"></i></div><span style="color:rgba(255,255,255,0.85);font-size:14px;">Complimentary refreshments at site office</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><div style="width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-file" style="color:var(--gold-light);"></i></div><span style="color:rgba(255,255,255,0.85);font-size:14px;">Complete documentation kit provided</span></div>
+        </div>
+      </div>
+      <div class="fade-in-right">
+        <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px;">
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:24px;">Schedule Your Visit</h3>
+          <form data-validate id="visit-form">
+            <div style="margin-bottom:16px;">
+              <label style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px;">Your Name</label>
+              <input type="text" required placeholder="Full Name" style="width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.1);color:#fff;font-size:15px;font-family:inherit;" />
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px;">Phone Number</label>
+              <input type="tel" required placeholder="+91 98765 43210" style="width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.1);color:#fff;font-size:15px;font-family:inherit;" />
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px;">Preferred Date</label>
+              <input type="date" style="width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.1);color:#fff;font-size:15px;font-family:inherit;" />
+            </div>
+            <div style="margin-bottom:24px;">
+              <label style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px;">Property Interest</label>
+              <select style="width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);font-size:15px;font-family:inherit;">
+                <option>Skyline Residences (HITEC City)</option>
+                <option>Emerald Villas (Gachibowli)</option>
+                <option>Prestige Towers (Banjara Hills)</option>
+                <option>Green Valley Plots (Shadnagar)</option>
+                <option>Business Hub (Financial District)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" id="visit-submit-btn" style="width:100%;justify-content:center;"><i class="fas fa-calendar-check"></i> Confirm Site Visit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: FAQ -->
+<section style="padding:var(--space-24) 0;background:var(--bg-white);" aria-label="FAQs">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start;">
+      <div class="fade-in-left">
+        <div class="badge badge-primary"><i class="fas fa-circle-question"></i> FAQs</div>
+        <h2 class="section-title mt-4">Frequently Asked <span>Questions</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle mb-8">We've compiled answers to the most common questions from our customers. Can't find your answer? Contact us directly.</p>
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=100" alt="Customer support consultation" style="width:100%;height:300px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow-lg);" loading="lazy" />
+      </div>
+      <div class="fade-in-right">
+        <div class="faq-item" id="faq1">
+          <div class="faq-question open" onclick="toggleFaq(this)">Is BuildSpace RERA registered? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer open"><p>Yes, all our projects are fully RERA registered. We comply with all regulations under the Real Estate (Regulation and Development) Act, 2016. You can verify our registration numbers on the official RERA website for the respective state.</p></div>
+        </div>
+        <div class="faq-item" id="faq2">
+          <div class="faq-question" onclick="toggleFaq(this)">What is the booking amount to reserve a unit? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer"><p>The booking amount typically starts at ₹1 Lakh to ₹2 Lakh depending on the property type and total cost. Once you pay the booking amount, the unit is blocked in your name and no price escalation applies during your payment schedule.</p></div>
+        </div>
+        <div class="faq-item" id="faq3">
+          <div class="faq-question" onclick="toggleFaq(this)">Does BuildSpace assist with home loans? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer"><p>Absolutely! Our in-house finance team has partnerships with SBI, HDFC, ICICI, Axis Bank, Kotak, and LIC Housing Finance. We handle all loan documentation, property valuation, and approval process on your behalf completely free of charge.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: LIVE CHAT / SUPPORT -->
+<section style="padding:var(--space-24) 0;background:var(--bg-section2);" aria-label="Support Options">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="badge badge-primary"><i class="fas fa-headset"></i> 24/7 Support</div>
+      <h2 class="section-title mt-4">Multiple Ways to <span>Reach Us</span></h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle">We're always here to help. Choose the most convenient way to connect with our support team.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;">
+      <div style="background:var(--bg-white);border-radius:14px;padding:28px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-card);" class="fade-in delay-1">
+        <i class="fas fa-comments" style="font-size:36px;color:var(--primary);margin-bottom:14px;display:block;"></i>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:8px;">Live Chat</h4>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Chat with our property experts in real-time. Average response time: 2 minutes.</p>
+        <button class="btn btn-primary btn-sm" id="live-chat-btn" style="width:100%;">Start Chat</button>
+      </div>
+      <div style="background:var(--bg-white);border-radius:14px;padding:28px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-card);" class="fade-in delay-2">
+        <i class="fab fa-whatsapp" style="font-size:36px;color:#25d366;margin-bottom:14px;display:block;"></i>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:8px;">WhatsApp</h4>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Send us a WhatsApp message any time. Our team is available 24/7 for your queries.</p>
+        <a href="https://wa.me/919876543210" class="btn btn-sm" id="whatsapp-btn" style="background:#25d366;color:#fff;width:100%;display:flex;justify-content:center;">WhatsApp Us</a>
+      </div>
+      <div style="background:var(--bg-white);border-radius:14px;padding:28px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-card);" class="fade-in delay-3">
+        <i class="fas fa-video" style="font-size:36px;color:#3b82f6;margin-bottom:14px;display:block;"></i>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:8px;">Video Call</h4>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Schedule a video consultation with our senior property advisor. NRI-friendly service.</p>
+        <button class="btn btn-outline btn-sm" id="video-call-btn" style="width:100%;">Schedule Call</button>
+      </div>
+      <div style="background:var(--bg-white);border-radius:14px;padding:28px;text-align:center;border:1px solid var(--border-light);box-shadow:var(--shadow-card);" class="fade-in delay-4">
+        <i class="fas fa-ticket" style="font-size:36px;color:var(--gold-dark);margin-bottom:14px;display:block;"></i>
+        <h4 style="font-weight:700;color:var(--text-dark);margin-bottom:8px;">Support Ticket</h4>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Log a support ticket for complex queries. Get a detailed written response within 4 hours.</p>
+        <button class="btn btn-outline btn-sm" id="ticket-btn" style="width:100%;">Raise Ticket</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: TESTIMONIALS STRIP -->
+<section style="padding:var(--space-16) 0;background:var(--bg-section-dark);" aria-label="Quick Testimonials">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px;" class="fade-in delay-1">
+        <div style="display:flex;gap:3px;margin-bottom:12px;"><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i></div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;font-style:italic;margin-bottom:14px;">"The sales team responded within minutes of my inquiry and scheduled a site visit the very next morning. Exceptional service!"</p>
+        <div style="font-size:13px;font-weight:700;color:#fff;">— Suresh M., Hyderabad</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px;" class="fade-in delay-2">
+        <div style="display:flex;gap:3px;margin-bottom:12px;"><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i></div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;font-style:italic;margin-bottom:14px;">"As an NRI, I was nervous about buying remotely. The BuildSpace NRI team made the entire process completely smooth via video calls and WhatsApp."</p>
+        <div style="font-size:13px;font-weight:700;color:#fff;">— Priya R., Dubai</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px;" class="fade-in delay-3">
+        <div style="display:flex;gap:3px;margin-bottom:12px;"><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i><i class="fas fa-star" style="color:var(--gold-light);font-size:13px;"></i></div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;font-style:italic;margin-bottom:14px;">"The post-sales support is extraordinary. They resolved my maintenance request within 24 hours! This is true 5-star service."</p>
+        <div style="font-size:13px;font-weight:700;color:#fff;">— Anand K., Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: FINAL CTA -->
+<section class="cta-section" aria-label="Contact CTA">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="badge badge-white mb-6"><i class="fas fa-phone-volume"></i> Get Started Today</div>
+      <h2 class="cta-title mt-4">Your Dream Home is <span>One Call Away</span></h2>
+      <p class="cta-desc">Don't wait! Prime properties are selling fast. Contact us now for exclusive pre-launch pricing, special payment plans, and personalized property consultation.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:+919876543210" class="btn btn-gold btn-lg" id="cta-call-final"><i class="fas fa-phone"></i> Call Now: +91 98765 43210</a>
+        <a href="#" class="btn btn-outline-white btn-lg" id="cta-whatsapp-final"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer><div class="container">
+  <div class="footer-top">
+    <div><div class="footer-logo"><div class="nav-logo-icon"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg></div><div class="nav-logo-text"><span class="brand-name">BuildSpace</span><span class="brand-tagline" style="color:rgba(255,255,255,0.5);">Building Better Futures</span></div></div><p class="footer-desc">India's most trusted real estate company. 5000+ happy families across 20+ locations.</p><div class="footer-socials"><a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a><a href="#" class="footer-social"><i class="fab fa-instagram"></i></a><a href="#" class="footer-social"><i class="fab fa-youtube"></i></a><a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div><h4 class="footer-widget-title">Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="properties.html">Properties</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a></div></div>
+    <div><h4 class="footer-widget-title">Properties</h4><div class="footer-links"><a href="properties.html">Apartments</a><a href="properties.html">Villas</a><a href="properties.html">Plots</a><a href="properties.html">Commercial</a></div></div>
+    <div><h4 class="footer-widget-title">Contact</h4><div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>Jubilee Hills, Hyderabad – 500033</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@buildspace.in</span></div></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 BuildSpace. All Rights Reserved.</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Sitemap</a></div></div>
+</div></footer>
+
+<button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+<script src="../assets/js/main.js"></script>
+<script>
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-question').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { el.classList.add('open'); answer.classList.add('open'); }
+}
+</script>
+</body>
+</html>

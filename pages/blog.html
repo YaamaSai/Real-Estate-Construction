@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & News – BuildSpace | Real Estate Insights, Tips & Market Updates</title>
+  <meta name="description" content="Stay informed with expert real estate articles, investment tips, property market trends, home buying guides, and construction news from BuildSpace." />
+  <link rel="stylesheet" href="../assets/css/style.css" /><link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=4" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" aria-label="BuildSpace Home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="brand-name">BuildSpace</span>
+        <span class="brand-tagline">Building Better Futures</span>
+      </div>
+    </a>
+
+    <!-- Desktop nav menu (original position - DO NOT TOUCH) -->
+    <ul class="nav-menu" id="nav-menu" role="menubar">
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link active" role="menuitem">Home <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li class="nav-item" role="none"><a href="about.html" class="nav-link" role="menuitem">About Us</a></li>
+      <li class="nav-item" role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+      <li class="nav-item" role="none"><a href="properties.html" class="nav-link" role="menuitem">Properties</a></li>
+      <li class="nav-item" role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
+      <li class="nav-item" role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+      <li class="nav-item" role="none">
+        <a href="#" class="nav-link" role="menuitem">Dashboard <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+        <div class="nav-dropdown">
+          <a href="client-dashboard.html">Client Dashboard</a>
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Desktop nav-actions (original - DO NOT TOUCH) -->
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+      <button class="theme-toggle" id="rtl-toggle" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size: 13px; font-weight: 600;">
+        RTL
+      </button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="nav-login-btn">
+        <i class="fas fa-user"></i> Login
+      </a>
+      <a href="dashboard.html" class="btn btn-outline btn-sm" style="display:none;" id="dash-link">
+        <i class="fas fa-grid-2"></i> Dashboard
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile slide-in drawer (hidden on desktop) -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="nav-drawer-header">
+      <span class="nav-drawer-title">Menu</span>
+      <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="nav-drawer-menu">
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" onclick="document.getElementById('drawer-home-submenu').classList.toggle('open'); this.classList.toggle('open')">
+          Home <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-home-submenu">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-home" style="margin-right:8px;"></i>Home 1</a></li>
+          <li><a href="home2.html" class="nav-link"><i class="fas fa-building" style="margin-right:8px;"></i>Home 2</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="properties.html" class="nav-link">Properties</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li class="nav-drawer-has-sub">
+        <button class="nav-drawer-submenu-toggle" id="drawer-dash-toggle">
+          Dashboard <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul class="nav-drawer-submenu" id="drawer-dash-submenu">
+          <li><a href="client-dashboard.html" class="nav-link"><i class="fas fa-user-circle" style="margin-right:8px;"></i>Client Dashboard</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-shield-halved" style="margin-right:8px;"></i>Admin Dashboard</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-mobile-actions">
+      <div class="nav-mobile-btns">
+        <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon-mobile"></i>
+        </button>
+        <button class="theme-toggle" id="rtl-toggle-mobile" aria-label="Toggle RTL layout" title="Toggle RTL" style="font-size:13px;font-weight:600;">
+          RTL
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-mobile-login" id="nav-login-btn-mobile">
+          <i class="fas fa-user"></i> Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero"><div class="container"><div class="page-hero-content"><div class="badge badge-white mb-6"><i class="fas fa-newspaper"></i> Expert Insights</div><h1 class="mt-4">Real Estate <span>Blog & News</span></h1><p>Expert articles, market trends, investment guides, property tips and construction news from India's leading real estate professionals.</p><div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span class="current">Blog</span></div></div></div></section>
+
+<!-- FEATURED POST -->
+<section style="padding:var(--space-24) 0;background:var(--bg-white);"><div class="container"><div class="section-header center fade-in"><div class="badge badge-primary"><i class="fas fa-star"></i> Featured Article</div><h2 class="section-title mt-4">Editor's <span>Pick</span></h2><div class="section-divider center"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px;" class="fade-in delay-2"><div style="position:relative;"><img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=1920&q=100" alt="Hyderabad Real Estate Market 2025" style="width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-xl);" loading="lazy" /><div style="position:absolute;top:20px;left:20px;background:var(--bg-section-dark);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;">Featured</div></div><div><div class="blog-meta"><span class="blog-category">Market Analysis</span><span class="blog-date"><i class="fas fa-calendar"></i> Jan 15, 2025</span></div><h2 style="font-family:var(--font-heading);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;color:var(--text-dark);line-height:1.3;margin:16px 0;"><a href="blog-single.html" style="color:inherit;transition:color 0.2s;">Hyderabad Real Estate Market 2025: Complete Investment Guide for Buyers & Investors</a></h2><p style="color:var(--text-medium);line-height:1.8;margin-bottom:24px;">Hyderabad has emerged as India's fastest-growing real estate market in 2024-25, driven by IT sector expansion, infrastructure development, and a surge in NRI investments. In this comprehensive guide, we analyze the top micro-markets, price trends, and investment opportunities that savvy buyers should know about this year.</p><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:24px;"><div style="display:flex;align-items:center;gap:8px;"><img src="https://ui-avatars.com/api/?name=Arjun+Mehta&size=36&background=2a241f&color=fff" alt="Arjun Mehta" style="width:36px;height:36px;border-radius:50%;" /><div><div style="font-size:13px;font-weight:700;color:var(--text-dark);">Arjun Mehta</div><div style="font-size:12px;color:var(--text-muted);">Real Estate Analyst</div></div></div><span style="font-size:13px;color:var(--text-muted);"><i class="fas fa-clock"></i> 12 min read</span><span style="font-size:13px;color:var(--text-muted);"><i class="fas fa-eye"></i> 24,500 views</span></div><a href="blog-single.html" class="btn btn-primary" id="read-featured-btn">Read Full Article <i class="fas fa-arrow-right"></i></a></div></div></div></section>
+
+<!-- CATEGORIES -->
+<section class="blog-categories-section" style="padding:var(--space-16) 0;background:var(--bg-section2);"><div class="container"><div class="section-header center fade-in"><h2 class="section-title">Browse by <span>Category</span></h2><div class="section-divider center"></div></div><div class="blog-filters-container fade-in delay-2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;"><button class="filter-btn active" id="bc-all">All Articles (48)</button><button class="filter-btn" id="bc-investment"><i class="fas fa-chart-line"></i> Investment (15)</button><button class="filter-btn" id="bc-legal"><i class="fas fa-scale-balanced"></i> Legal & Tax (8)</button><button class="filter-btn" id="bc-finance"><i class="fas fa-bank"></i> Finance (10)</button><button class="filter-btn" id="bc-design"><i class="fas fa-palette"></i> Interior Design (7)</button><button class="filter-btn" id="bc-tips"><i class="fas fa-lightbulb"></i> Home Tips (8)</button></div></div></section>
+
+<!-- BLOG GRID -->
+<section class="blog-grid-section" style="padding:var(--space-24) 0;background:var(--bg-white);"><div class="container"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+<article class="blog-card fade-in delay-1"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1554774853-719586f82d77?w=1920&q=100" alt="Home Loan Guide 2025" loading="lazy" /></div><div class="blog-card-body"><div class="blog-meta"><span class="blog-category">Finance</span><span class="blog-date"><i class="fas fa-calendar"></i> Jan 8, 2025</span></div><h3 class="blog-title"><a href="blog-single.html" style="color:inherit;">Home Loan Guide 2025: How to Get the Best Interest Rates from Indian Banks</a></h3><p class="blog-excerpt">Everything first-time homebuyers need to know about CIBIL scores, loan eligibility, documentation, processing fees, and how to negotiate the best deal from your bank.</p><div class="blog-footer"><div class="blog-author"><img src="https://ui-avatars.com/api/?name=Kavya+Singh&size=32&background=c9a84c&color=fff" alt="Kavya Singh" /><span>Kavya Singh</span></div><span class="blog-read-time"><i class="fas fa-clock"></i> 6 min</span></div></div></article>
+
+<article class="blog-card fade-in delay-2"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=100" alt="Vastu Tips for Home Buyers" loading="lazy" /></div><div class="blog-card-body"><div class="blog-meta"><span class="blog-category">Home Tips</span><span class="blog-date"><i class="fas fa-calendar"></i> Dec 28, 2024</span></div><h3 class="blog-title"><a href="blog-single.html" style="color:inherit;">Essential Vastu Tips for Selecting the Perfect Apartment or Villa in 2025</a></h3><p class="blog-excerpt">Vastu Shastra principles for apartment selection – entrance direction, kitchen placement, bedroom orientation, and how BuildSpace integrates Vastu in all our designs.</p><div class="blog-footer"><div class="blog-author"><img src="https://ui-avatars.com/api/?name=Ravi+Varma&size=32&background=2d6a4f&color=fff" alt="Ravi Varma" /><span>Ravi Varma</span></div><span class="blog-read-time"><i class="fas fa-clock"></i> 5 min</span></div></div></article>
+
+<article class="blog-card fade-in delay-3"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=100" alt="RERA Guide for Homebuyers" loading="lazy" /></div><div class="blog-card-body"><div class="blog-meta"><span class="blog-category">Legal & Tax</span><span class="blog-date"><i class="fas fa-calendar"></i> Dec 18, 2024</span></div><h3 class="blog-title"><a href="blog-single.html" style="color:inherit;">RERA 2024: Complete Guide to Protecting Your Rights as a Homebuyer in India</a></h3><p class="blog-excerpt">Understanding your rights under RERA, how to verify developer credentials, dispute resolution process, and what to do if a builder violates RERA regulations.</p><div class="blog-footer"><div class="blog-author"><img src="https://ui-avatars.com/api/?name=Priya+Nair&size=32&background=2a241f&color=fff" alt="Priya Nair" /><span>Priya Nair</span></div><span class="blog-read-time"><i class="fas fa-clock"></i> 8 min</span></div></div></article>
+
+</div></div></section>
+
+<!-- NEWSLETTER -->
+<section style="padding:var(--space-20) 0;background:var(--bg-section2);"><div class="container"><div class="blog-newsletter-card fade-in" style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:24px;padding:60px;text-align:center;"><div class="badge badge-white mb-6"><i class="fas fa-envelope"></i> Newsletter</div><h2 style="font-family:var(--font-heading);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#fff;margin:16px 0 12px;">Get Weekly Real Estate Insights</h2><p style="color:rgba(255,255,255,0.8);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;">Join 15,000+ subscribers who get our weekly digest of market trends, investment tips, new launches, and exclusive property deals.</p><form data-validate id="blog-newsletter" style="display:flex;gap:12px;max-width:460px;margin:0 auto;"><input type="email" required placeholder="Your email address" style="flex:1;padding:14px 18px;border:none;border-radius:8px;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-family:inherit;border:1px solid rgba(255,255,255,0.2);" /><button type="submit" class="btn btn-gold" id="blog-sub-btn"><i class="fas fa-paper-plane"></i> Subscribe</button></form><p style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:14px;"><i class="fas fa-lock"></i> No spam. Unsubscribe anytime.</p></div></div></section>
+
+<!-- POPULAR TAGS -->
+<section style="padding:var(--space-16) 0;background:var(--bg-white);"><div class="container"><div class="section-header center fade-in"><h2 class="section-title">Popular <span>Topics</span></h2><div class="section-divider center"></div></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px;" class="fade-in delay-2"><a href="#" class="filter-btn" id="tag-hyderabad">Hyderabad</a><a href="#" class="filter-btn" id="tag-investment">Real Estate Investment</a><a href="#" class="filter-btn" id="tag-homeloan">Home Loan</a><a href="#" class="filter-btn" id="tag-rera">RERA</a><a href="#" class="filter-btn" id="tag-nri">NRI</a><a href="#" class="filter-btn" id="tag-vastu">Vastu</a><a href="#" class="filter-btn" id="tag-interior">Interior Design</a><a href="#" class="filter-btn" id="tag-tax">Tax Benefits</a><a href="#" class="filter-btn" id="tag-smarthome">Smart Homes</a><a href="#" class="filter-btn" id="tag-green">Green Buildings</a><a href="#" class="filter-btn" id="tag-bengaluru">Bengaluru</a><a href="#" class="filter-btn" id="tag-firsthome">First-Time Buyers</a></div></div></section>
+
+<!-- CTA -->
+<section class="cta-section"><div class="container"><div class="cta-inner fade-in"><div class="badge badge-white mb-6"><i class="fas fa-building"></i> Explore Properties</div><h2 class="cta-title mt-4">Ready to Turn Knowledge into <span>Action?</span></h2><p class="cta-desc">You've read the insights. Now take the next step. Explore our premium property listings and find your perfect investment today.</p><div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;"><a href="properties.html" class="btn btn-gold btn-lg" id="blog-props-btn"><i class="fas fa-search"></i> Explore Properties</a><a href="contact.html" class="btn btn-outline-white btn-lg" id="blog-contact-btn"><i class="fas fa-headset"></i> Talk to an Expert</a></div></div></div></section>
+
+<!-- FOOTER -->
+<footer><div class="container"><div class="footer-top"><div><div class="footer-logo"><div class="nav-logo-icon"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg></div><div class="nav-logo-text"><span class="brand-name">BuildSpace</span><span class="brand-tagline" style="color:rgba(255,255,255,0.5);">Building Better Futures</span></div></div><p class="footer-desc">India's trusted real estate company.</p><div class="footer-socials"><a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a><a href="#" class="footer-social"><i class="fab fa-instagram"></i></a><a href="#" class="footer-social"><i class="fab fa-youtube"></i></a><a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a></div></div><div><h4 class="footer-widget-title">Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="properties.html">Properties</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a></div></div><div><h4 class="footer-widget-title">Categories</h4><div class="footer-links"><a href="#">Investment</a><a href="#">Finance</a><a href="#">Legal</a><a href="#">Interior Design</a><a href="#">Home Tips</a></div></div><div><h4 class="footer-widget-title">Contact</h4><div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>Jubilee Hills, Hyderabad</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@buildspace.in</span></div></div></div><div class="footer-bottom"><p>&copy; 2025 BuildSpace. All Rights Reserved.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div></div></div></footer>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+<script src="../assets/js/main.js"></script>
+</body></html>

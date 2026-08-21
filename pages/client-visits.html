@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard â€“ BuildSpace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background: var(--bg-light); margin: 0; padding: 0; }
+    
+    /* Layout Overrides for exact spacing matching the mockup */
+    .dashboard-layout { display: flex; min-height: 100vh; background: #faf9f6; } /* Slightly warmer off-white background like mockup */
+    
+    /* Sidebar */
+    .dashboard-sidebar {
+        width: 260px;
+        background: #fdfcfb; /* Light sidebar matching mockup */
+        color: var(--text-dark);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 100;
+    }
+    
+    .sidebar-logo {
+        height: 80px; /* Match header height */
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid var(--border-light);
+    }
+    
+    .sidebar-logo .brand-name { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .sidebar-nav { flex: 1; padding: 24px 16px; overflow-y: auto; }
+    .sidebar-nav-item {
+        display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px;
+        font-size: 14px; font-weight: 600; color: var(--text-medium); text-decoration: none;
+        margin-bottom: 4px; transition: all 0.2s;
+    }
+    .sidebar-nav-item i { width: 20px; font-size: 16px; }
+    .sidebar-nav-item:hover { background: rgba(26,60,46,0.04); color: var(--text-dark); }
+    .sidebar-nav-item.active { background: rgba(26,60,46,0.08); color: var(--primary); }
+    
+    .sidebar-bottom { padding: 24px 16px; border-top: 1px solid var(--border-light); }
+    
+    /* Main Area */
+    .dashboard-main { flex: 1; margin-left: 260px; display: flex; flex-direction: column; }
+    
+    /* Header */
+    .dashboard-header {
+        height: 80px;
+        background: #faf9f6;
+        padding: 0 32px;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--border-light);
+        position: sticky; top: 0; z-index: 50;
+    }
+    .dashboard-header h2 { font-size: 18px; font-weight: 700; color: var(--text-dark); margin: 0; }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .icon-btn {
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-light);
+        background: transparent; display: flex; align-items: center; justify-content: center;
+        color: var(--text-dark); cursor: pointer; transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(0,0,0,0.04); }
+    .user-profile { display: flex; align-items: center; gap: 12px; margin-left: 8px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    .user-info { display: flex; flex-direction: column; }
+    .user-name { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .user-email { font-size: 12px; color: var(--text-medium); }
+    
+    /* Content */
+    .dashboard-content { padding: 32px; max-width: 1200px; }
+    
+    /* Stats Row */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+    .stat-card {
+        background: #fff; border: 1px solid var(--border-light); border-radius: 12px; padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .stat-value { font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+    .stat-label { font-size: 14px; color: var(--text-medium); }
+    .stat-value.green { color: var(--primary); }
+    
+    /* Section Headings */
+    .section-heading { font-size: 16px; font-weight: 700; color: var(--text-dark); margin: 0 0 16px 0; }
+    
+    /* Wide Cards */
+    .wide-card {
+        background: #fff; border: 1px solid var(--border-light); border-radius: 12px; padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02); margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .wide-card-left { display: flex; flex-direction: column; gap: 6px; }
+    .wide-card-title { font-size: 16px; font-weight: 600; color: var(--text-dark); }
+    .wide-card-subtitle { font-size: 14px; color: var(--text-medium); }
+    .status-pill { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; background: rgba(26,60,46,0.1); color: var(--primary); }
+    
+    /* Data Table (for 18 items) */
+    .data-table-container { background: #fff; border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 16px 24px; border-bottom: 1px solid var(--border-light); font-size: 14px; }
+    th { font-weight: 600; color: var(--text-medium); background: #faf9f6; }
+    td { color: var(--text-dark); }
+    tr:last-child td { border-bottom: none; }
+    
+    /* Pagination */
+    .pagination-container { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 20px; }
+    .page-btn { padding: 8px 14px; border: 1px solid var(--border-light); background: #fff; border-radius: 6px; color: var(--text-dark); cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .page-btn:hover:not(:disabled) { background: rgba(26,60,46,0.04); }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+    /* Dark Mode Dashboard Overrides */
+    [data-theme="dark"] .dashboard-layout { background: #121212; }
+    [data-theme="dark"] .dashboard-sidebar { background: #1e1e1e; border-right-color: #333; color: #e5e7eb; }
+    [data-theme="dark"] .sidebar-logo { border-color: #333; }
+    [data-theme="dark"] .sidebar-bottom { border-color: #333; }
+    [data-theme="dark"] .sidebar-nav-item { color: #9ca3af; }
+    [data-theme="dark"] .sidebar-nav-item:hover { background: rgba(255,255,255,0.05); color: #e5e7eb; }
+    [data-theme="dark"] .sidebar-nav-item.active { background: rgba(201,168,76,0.15); color: var(--gold); }
+    [data-theme="dark"] .dashboard-header { background: #1e1e1e; border-bottom-color: #333; }
+    [data-theme="dark"] .dashboard-header h2 { color: #f3f4f6; }
+    [data-theme="dark"] .icon-btn { color: #f3f4f6; border-color: #4b5563; }
+    [data-theme="dark"] .icon-btn:hover { background: rgba(255,255,255,0.1); }
+    [data-theme="dark"] .user-name { color: #f3f4f6; }
+    [data-theme="dark"] .stat-card, [data-theme="dark"] .wide-card, [data-theme="dark"] .data-table-container { background: #1e1e1e; border-color: #333; }
+    [data-theme="dark"] .stat-value { color: #f3f4f6; }
+    [data-theme="dark"] .section-heading, [data-theme="dark"] .wide-card-title { color: #f3f4f6; }
+    [data-theme="dark"] th { background: #262626; color: #9ca3af; border-bottom-color: #333; }
+    [data-theme="dark"] td { color: #d1d5db; border-bottom-color: #333; }
+    [data-theme="dark"] .page-btn { background: #262626; border-color: #4b5563; color: #d1d5db; }
+    [data-theme="dark"] .page-btn:hover:not(:disabled) { background: #3f3f46; }
+    [data-theme="dark"] .page-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: #262626; border-color: #4b5563; color: #f3f4f6; }
+    [data-theme="dark"] hr { border-top-color: #333; }
+    [data-theme="dark"] .status-pill { background: rgba(255,255,255,0.05); }
+    [data-theme="dark"] .wide-card-subtitle { color: #9ca3af; }
+  
+    
+            /* Tag Styles */
+    .tag-success, .tag-danger, .tag-warning, .tag-info, .tag-neutral { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block; }
+    
+    .tag-success { background: rgba(34,197,94,0.15); color: #16a34a; }
+    [data-theme="dark"] .tag-success { color: #4ade80; }
+
+    .tag-danger { background: rgba(239,68,68,0.15); color: #dc2626; }
+    [data-theme="dark"] .tag-danger { color: #f87171; }
+
+    .tag-warning { background: rgba(250,204,21,0.2); color: #ca8a04; }
+    [data-theme="dark"] .tag-warning { color: #facc15; }
+
+    .tag-info { background: rgba(59,130,246,0.15); color: #2563eb; }
+    [data-theme="dark"] .tag-info { color: #60a5fa; }
+
+    .tag-neutral { background: #f3f4f6; color: #4b5563; }
+    [data-theme="dark"] .tag-neutral { background: rgba(255,255,255,0.12); color: #e5e7eb; }
+    
+    [data-theme="dark"] span.status-pill:not(.gold):not(.red) { background: rgba(255,255,255,0.12); color: #e5e7eb; }
+    
+    .action-btn { padding: 8px 16px; border-radius: 8px; cursor: pointer; display: inline-block; font-weight: 600; transition: 0.2s; background: var(--primary); color: #fff; border: none; }
+    [data-theme="dark"] .action-btn { background: var(--gold); color: #000; }
+    .action-btn:hover { filter: brightness(0.9); }
+  </style>
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=5" />
+
+
+
+
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="brand-name" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; cursor: pointer;">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px; flex-shrink: 0;">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+        <span>BuildSpace</span></a>
+      <button id="sidebar-close-btn" class="icon-btn" style="display:none; border:none; background:transparent;" onclick="document.querySelector('.dashboard-sidebar').classList.remove('active', 'open')"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="client-dashboard.html" class="sidebar-nav-item "><i class="fas fa-border-all"></i> Overview</a>
+      <a href="client-payments.html" class="sidebar-nav-item "><i class="fas fa-file-invoice-dollar"></i> Payment History</a>
+      <a href="client-visits.html" class="sidebar-nav-item active"><i class="fas fa-calendar-check"></i> Site Visits</a>
+      <a href="client-properties.html" class="sidebar-nav-item "><i class="fas fa-building"></i> My Properties</a>
+      <a href="client-documents.html" class="sidebar-nav-item "><i class="fas fa-file-contract"></i> Documents</a>
+      <a href="client-settings.html" class="sidebar-nav-item "><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+
+      <div class="mobile-sidebar-actions" style="display:none;">
+        <button class="icon-btn theme-toggle" id="theme-toggle-mobile" style="width:100%; border-radius:8px; justify-content:flex-start; padding:10px 16px; font-size:14px; margin-bottom:8px;"><i class="fas fa-moon" id="theme-icon-mobile"></i> <span style="margin-left:8px;">Dark Mode</span></button>
+        <button class="icon-btn" id="rtl-toggle-mobile" style="width:100%; border-radius:8px; justify-content:flex-start; padding:10px 16px; font-size:14px; margin-bottom:16px;"><i class="fas fa-exchange-alt"></i> <span style="margin-left:8px;">RTL Mode</span></button>
+      </div>
+      <a href="login.html" class="sidebar-nav-item" style="margin:0;"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+    <header class="dashboard-header">
+      <div class="header-left-wrap" style="display:flex;align-items:center;gap:16px;">
+        <button id="dash-menu-toggle" style="display:none;width:36px;height:36px;background:var(--bg-soft);border:1px solid var(--border-light);border-radius:8px;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text-medium);" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div>
+          <h2 class="desktop-welcome">Site Visits</h2>
+          <h2 class="mobile-page-title" style="display:none;">Site Visits</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" id="rtl-toggle"><i class="fas fa-exchange-alt"></i></button>
+        <div class="user-profile">
+          <div class="avatar">RK</div>
+          <div class="user-info">
+            <span class="user-name">Rajesh Kumar</span>
+            <span class="user-email">rajesh@email.com</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content fade-in">
+
+  <h3 class="section-heading">Site Visits Log (40 Records)</h3>
+  <div class="data-table-container">
+    <table>
+      <thead><tr><th>Date</th><th>Property</th><th>Consultant</th><th>Status</th></tr></thead>
+      <tbody><tr><td data-label="Date">8/31/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-info">Upcoming</span></td></tr><tr><td data-label="Date">8/26/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-info">Upcoming</span></td></tr><tr><td data-label="Date">8/21/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">8/16/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">8/11/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">8/6/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">8/1/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/27/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/22/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/17/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/12/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/7/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">7/2/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/27/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/22/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/17/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/12/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/7/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">6/2/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/28/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/23/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/18/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/13/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/8/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">5/3/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/28/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/23/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/18/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/13/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/8/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">4/3/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/29/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/24/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/19/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/14/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/9/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">3/4/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">2/27/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">2/22/2025</td><td data-label="Property">Green Valley Villas</td><td data-label="Consultant">Mr. Rao</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr><tr><td data-label="Date">2/17/2025</td><td data-label="Property">Skyline Residences</td><td data-label="Consultant">Ms. Priya</td><td data-label="Status"><span class="tag-success">Completed</span></td></tr></tbody>
+    </table>
+  </div>
+
+</div>
+  </div>
+</div>
+<script src="../assets/js/main.js"></script>
+<script>
+  const rowsPerPage = 12;
+  const table = document.querySelector('.data-table-container table');
+  if (table) {
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    
+    const paginationControls = document.createElement('div');
+    paginationControls.className = 'pagination-container';
+    table.parentElement.after(paginationControls);
+
+    let currentPage = 1;
+    const totalPages = Math.min(2, Math.ceil(rows.length / rowsPerPage));
+
+    function displayRows(scroll = false) {
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      
+      rows.forEach((row, index) => {
+        row.style.display = (index >= start && index < end) ? '' : 'none';
+      });
+      renderControls();
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderControls() {
+      paginationControls.innerHTML = '';
+      if (totalPages <= 1) return;
+      
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'page-btn';
+      prevBtn.innerText = 'Prev';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; displayRows(true); } };
+      paginationControls.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+        pageBtn.innerText = i;
+        pageBtn.onclick = () => { currentPage = i; displayRows(true); };
+        paginationControls.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'page-btn';
+      nextBtn.innerText = 'Next';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; displayRows(true); } };
+      paginationControls.appendChild(nextBtn);
+    }
+
+    displayRows();
+  }
+</script>
+
+<script>
+  // Hamburger Sidebar toggle for mobile
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('dash-menu-toggle');
+    const sidebar = document.querySelector('.dashboard-sidebar');
+    if (toggleBtn && sidebar) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('active');
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('active');
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
+

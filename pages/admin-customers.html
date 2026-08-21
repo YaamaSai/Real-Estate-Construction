@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard â€“ BuildSpace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background: var(--bg-light); margin: 0; padding: 0; }
+    
+    /* Layout Overrides for exact spacing matching the mockup */
+    .dashboard-layout { display: flex; min-height: 100vh; background: #faf9f6; } 
+    
+    /* Sidebar */
+    .dashboard-sidebar {
+        width: 260px;
+        background: #fdfcfb;
+        color: var(--text-dark);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 100;
+    }
+    
+    .sidebar-logo {
+        height: 80px; 
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid var(--border-light);
+    }
+    
+    .sidebar-logo .brand-name { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .sidebar-nav { flex: 1; padding: 24px 16px; overflow-y: auto; }
+    .sidebar-nav-item {
+        display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px;
+        font-size: 14px; font-weight: 600; color: var(--text-medium); text-decoration: none;
+        margin-bottom: 4px; transition: all 0.2s;
+    }
+    .sidebar-nav-item i { width: 20px; font-size: 16px; }
+    .sidebar-nav-item:hover { background: rgba(26,60,46,0.04); color: var(--text-dark); }
+    .sidebar-nav-item.active { background: rgba(26,60,46,0.08); color: var(--primary); }
+    
+    .sidebar-bottom { padding: 24px 16px; border-top: 1px solid var(--border-light); }
+    
+    /* Main Area */
+    .dashboard-main { flex: 1; margin-left: 260px; display: flex; flex-direction: column; }
+    
+    /* Header */
+    .dashboard-header {
+        height: 80px;
+        background: #faf9f6;
+        padding: 0 32px;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--border-light);
+        position: sticky; top: 0; z-index: 50;
+    }
+    .dashboard-header h2 { font-size: 18px; font-weight: 700; color: var(--text-dark); margin: 0; }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .icon-btn {
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-light);
+        background: transparent; display: flex; align-items: center; justify-content: center;
+        color: var(--text-dark); cursor: pointer; transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(0,0,0,0.04); }
+    .user-profile { display: flex; align-items: center; gap: 12px; margin-left: 8px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    .user-info { display: flex; flex-direction: column; }
+    .user-name { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .user-email { font-size: 12px; color: var(--text-medium); }
+    
+    /* Content */
+    .dashboard-content { padding: 32px; max-width: 1200px; }
+    
+    /* Stats Row */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+    .stat-card {
+        background: #fff; border: 1px solid var(--border-light); border-radius: 12px; padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .stat-value { font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+    .stat-label { font-size: 14px; color: var(--text-medium); }
+    .stat-value.green { color: var(--primary); }
+    
+    /* Section Headings */
+    .section-heading { font-size: 16px; font-weight: 700; color: var(--text-dark); margin: 0 0 16px 0; }
+    
+    /* Wide Cards */
+    .wide-card {
+        background: #fff; border: 1px solid var(--border-light); border-radius: 12px; padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02); margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .wide-card-left { display: flex; flex-direction: column; gap: 6px; }
+    .wide-card-title { font-size: 16px; font-weight: 600; color: var(--text-dark); }
+    .wide-card-subtitle { font-size: 14px; color: var(--text-medium); }
+    .status-pill { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; background: rgba(26,60,46,0.1); color: var(--primary); }
+    .status-pill.red { background: rgba(239,68,68,0.1); color: #ef4444; }
+    .status-pill.gold { background: rgba(201,168,76,0.1); color: var(--gold-dark); }
+    
+    /* Data Table (for 18 items) */
+    .data-table-container { background: #fff; border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 16px 24px; border-bottom: 1px solid var(--border-light); font-size: 14px; }
+    th { font-weight: 600; color: var(--text-medium); background: #faf9f6; }
+    td { color: var(--text-dark); }
+    tr:last-child td { border-bottom: none; }
+    
+    /* Pagination */
+    .pagination-container { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 20px; }
+    .page-btn { padding: 8px 14px; border: 1px solid var(--border-light); background: #fff; border-radius: 6px; color: var(--text-dark); cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .page-btn:hover:not(:disabled) { background: rgba(26,60,46,0.04); }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+    /* Dark Mode Dashboard Overrides */
+    [data-theme="dark"] .dashboard-layout { background: #121212; }
+    [data-theme="dark"] .dashboard-sidebar { background: #1e1e1e; border-right-color: #333; color: #e5e7eb; }
+    [data-theme="dark"] .sidebar-logo { border-color: #333; }
+    [data-theme="dark"] .sidebar-bottom { border-color: #333; }
+    [data-theme="dark"] .sidebar-nav-item { color: #9ca3af; }
+    [data-theme="dark"] .sidebar-nav-item:hover { background: rgba(255,255,255,0.05); color: #e5e7eb; }
+    [data-theme="dark"] .sidebar-nav-item.active { background: rgba(201,168,76,0.15); color: var(--gold); }
+    [data-theme="dark"] .dashboard-header { background: #1e1e1e; border-bottom-color: #333; }
+    [data-theme="dark"] .dashboard-header h2 { color: #f3f4f6; }
+    [data-theme="dark"] .icon-btn { color: #f3f4f6; border-color: #4b5563; }
+    [data-theme="dark"] .icon-btn:hover { background: rgba(255,255,255,0.1); }
+    [data-theme="dark"] .user-name { color: #f3f4f6; }
+    [data-theme="dark"] .stat-card, [data-theme="dark"] .wide-card, [data-theme="dark"] .data-table-container { background: #1e1e1e; border-color: #333; }
+    [data-theme="dark"] .stat-value { color: #f3f4f6; }
+    [data-theme="dark"] .section-heading, [data-theme="dark"] .wide-card-title { color: #f3f4f6; }
+    [data-theme="dark"] th { background: #262626; color: #9ca3af; border-bottom-color: #333; }
+    [data-theme="dark"] td { color: #d1d5db; border-bottom-color: #333; }
+    [data-theme="dark"] .page-btn { background: #262626; border-color: #4b5563; color: #d1d5db; }
+    [data-theme="dark"] .page-btn:hover:not(:disabled) { background: #3f3f46; }
+    [data-theme="dark"] .page-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: #262626; border-color: #4b5563; color: #f3f4f6; }
+    [data-theme="dark"] hr { border-top-color: #333; }
+    [data-theme="dark"] .status-pill { background: rgba(255,255,255,0.05); }
+    [data-theme="dark"] .wide-card-subtitle { color: #9ca3af; }
+  
+    
+            /* Tag Styles */
+    .tag-success, .tag-danger, .tag-warning, .tag-info, .tag-neutral { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block; }
+    
+    .tag-success { background: rgba(34,197,94,0.15); color: #16a34a; }
+    [data-theme="dark"] .tag-success { color: #4ade80; }
+
+    .tag-danger { background: rgba(239,68,68,0.15); color: #dc2626; }
+    [data-theme="dark"] .tag-danger { color: #f87171; }
+
+    .tag-warning { background: rgba(250,204,21,0.2); color: #ca8a04; }
+    [data-theme="dark"] .tag-warning { color: #facc15; }
+
+    .tag-info { background: rgba(59,130,246,0.15); color: #2563eb; }
+    [data-theme="dark"] .tag-info { color: #60a5fa; }
+
+    .tag-neutral { background: #f3f4f6; color: #4b5563; }
+    [data-theme="dark"] .tag-neutral { background: rgba(255,255,255,0.12); color: #e5e7eb; }
+    
+    [data-theme="dark"] span.status-pill:not(.gold):not(.red) { background: rgba(255,255,255,0.12); color: #e5e7eb; }
+    
+    .action-btn { padding: 8px 16px; border-radius: 8px; cursor: pointer; display: inline-block; font-weight: 600; transition: 0.2s; background: var(--primary); color: #fff; border: none; }
+    [data-theme="dark"] .action-btn { background: var(--gold); color: #000; }
+    .action-btn:hover { filter: brightness(0.9); }
+  </style>
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=5" />
+
+
+
+
+
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg" />
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="brand-name" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; cursor: pointer;">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px; flex-shrink: 0;">
+  <rect x="3" y="28" width="26" height="2" fill="#cca876" />
+  <path d="M5 12 L11 12 L11 28 L5 28 Z" fill="#1a3c2e" />
+  <path d="M12 4 L18 4 L18 28 L12 28 Z" fill="#cca876" />
+  <path d="M19 10 L25 10 L25 28 L19 28 Z" fill="#255944" />
+  <rect x="7" y="15" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="7" y="21" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="8" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="15" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="14" y="22" width="2" height="4" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="13" width="2" height="3" fill="#ffffff" opacity="0.35" />
+  <rect x="21" y="19" width="2" height="3" fill="#ffffff" opacity="0.35" />
+</svg>
+        <span>BuildSpace</span></a>
+      <button id="sidebar-close-btn" class="icon-btn" style="display:none; border:none; background:transparent;" onclick="document.querySelector('.dashboard-sidebar').classList.remove('active', 'open')"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="sidebar-nav-item "><i class="fas fa-chart-line"></i> Dashboard</a>
+      <a href="admin-customers.html" class="sidebar-nav-item active"><i class="fas fa-users"></i> Customers</a>
+      <a href="admin-properties.html" class="sidebar-nav-item "><i class="fas fa-building"></i> Properties</a>
+      <a href="admin-transactions.html" class="sidebar-nav-item "><i class="fas fa-receipt"></i> Transactions</a>
+      <a href="admin-tickets.html" class="sidebar-nav-item "><i class="fas fa-ticket-alt"></i> Support Tickets</a>
+      <a href="admin-settings.html" class="sidebar-nav-item "><i class="fas fa-cogs"></i> System Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+
+      <div class="mobile-sidebar-actions" style="display:none;">
+        <button class="icon-btn theme-toggle" id="theme-toggle-mobile" style="width:100%; border-radius:8px; justify-content:flex-start; padding:10px 16px; font-size:14px; margin-bottom:8px;"><i class="fas fa-moon" id="theme-icon-mobile"></i> <span style="margin-left:8px;">Dark Mode</span></button>
+        <button class="icon-btn" id="rtl-toggle-mobile" style="width:100%; border-radius:8px; justify-content:flex-start; padding:10px 16px; font-size:14px; margin-bottom:16px;"><i class="fas fa-exchange-alt"></i> <span style="margin-left:8px;">RTL Mode</span></button>
+      </div>
+      <a href="login.html" class="sidebar-nav-item" style="margin:0;"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+    <header class="dashboard-header">
+      <div class="header-left-wrap" style="display:flex;align-items:center;gap:16px;">
+        <button id="dash-menu-toggle" style="display:none;width:36px;height:36px;background:var(--bg-soft);border:1px solid var(--border-light);border-radius:8px;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text-medium);" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div>
+          <h2 class="desktop-welcome">Customers</h2>
+          <h2 class="mobile-page-title" style="display:none;">Customers</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" id="rtl-toggle"><i class="fas fa-exchange-alt"></i></button>
+        <div class="user-profile">
+          <div class="avatar">AD</div>
+          <div class="user-info">
+            <span class="user-name">System Admin</span>
+            <span class="user-email">admin@buildspace.com</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content fade-in">
+
+  <h3 class="section-heading">Customer Database (120 Users)</h3>
+  <div class="data-table-container">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Join Date</th><th>Properties</th><th>Status</th></tr></thead>
+      <tbody><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user0@mail.com</td><td data-label="Join Date">1/1/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user1@mail.com</td><td data-label="Join Date">2/2/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user2@mail.com</td><td data-label="Join Date">3/3/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user3@mail.com</td><td data-label="Join Date">4/4/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user4@mail.com</td><td data-label="Join Date">5/5/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user5@mail.com</td><td data-label="Join Date">6/6/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user6@mail.com</td><td data-label="Join Date">7/7/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user7@mail.com</td><td data-label="Join Date">8/8/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user8@mail.com</td><td data-label="Join Date">9/9/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user9@mail.com</td><td data-label="Join Date">10/10/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user10@mail.com</td><td data-label="Join Date">11/11/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user11@mail.com</td><td data-label="Join Date">12/12/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user12@mail.com</td><td data-label="Join Date">1/13/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user13@mail.com</td><td data-label="Join Date">2/14/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user14@mail.com</td><td data-label="Join Date">3/15/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user15@mail.com</td><td data-label="Join Date">4/16/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user16@mail.com</td><td data-label="Join Date">5/17/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user17@mail.com</td><td data-label="Join Date">6/18/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user18@mail.com</td><td data-label="Join Date">7/19/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user19@mail.com</td><td data-label="Join Date">8/20/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user20@mail.com</td><td data-label="Join Date">9/21/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user21@mail.com</td><td data-label="Join Date">10/22/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user22@mail.com</td><td data-label="Join Date">11/23/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user23@mail.com</td><td data-label="Join Date">12/24/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user24@mail.com</td><td data-label="Join Date">1/25/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user25@mail.com</td><td data-label="Join Date">2/26/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user26@mail.com</td><td data-label="Join Date">3/27/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user27@mail.com</td><td data-label="Join Date">4/28/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user28@mail.com</td><td data-label="Join Date">5/1/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user29@mail.com</td><td data-label="Join Date">6/2/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user30@mail.com</td><td data-label="Join Date">7/3/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user31@mail.com</td><td data-label="Join Date">8/4/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user32@mail.com</td><td data-label="Join Date">9/5/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user33@mail.com</td><td data-label="Join Date">10/6/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user34@mail.com</td><td data-label="Join Date">11/7/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user35@mail.com</td><td data-label="Join Date">12/8/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user36@mail.com</td><td data-label="Join Date">1/9/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user37@mail.com</td><td data-label="Join Date">2/10/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user38@mail.com</td><td data-label="Join Date">3/11/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user39@mail.com</td><td data-label="Join Date">4/12/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user40@mail.com</td><td data-label="Join Date">5/13/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user41@mail.com</td><td data-label="Join Date">6/14/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user42@mail.com</td><td data-label="Join Date">7/15/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user43@mail.com</td><td data-label="Join Date">8/16/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user44@mail.com</td><td data-label="Join Date">9/17/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user45@mail.com</td><td data-label="Join Date">10/18/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user46@mail.com</td><td data-label="Join Date">11/19/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user47@mail.com</td><td data-label="Join Date">12/20/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user48@mail.com</td><td data-label="Join Date">1/21/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user49@mail.com</td><td data-label="Join Date">2/22/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user50@mail.com</td><td data-label="Join Date">3/23/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user51@mail.com</td><td data-label="Join Date">4/24/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user52@mail.com</td><td data-label="Join Date">5/25/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user53@mail.com</td><td data-label="Join Date">6/26/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user54@mail.com</td><td data-label="Join Date">7/27/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user55@mail.com</td><td data-label="Join Date">8/28/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user56@mail.com</td><td data-label="Join Date">9/1/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user57@mail.com</td><td data-label="Join Date">10/2/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user58@mail.com</td><td data-label="Join Date">11/3/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user59@mail.com</td><td data-label="Join Date">12/4/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user60@mail.com</td><td data-label="Join Date">1/5/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user61@mail.com</td><td data-label="Join Date">2/6/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user62@mail.com</td><td data-label="Join Date">3/7/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user63@mail.com</td><td data-label="Join Date">4/8/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user64@mail.com</td><td data-label="Join Date">5/9/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user65@mail.com</td><td data-label="Join Date">6/10/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user66@mail.com</td><td data-label="Join Date">7/11/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user67@mail.com</td><td data-label="Join Date">8/12/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user68@mail.com</td><td data-label="Join Date">9/13/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user69@mail.com</td><td data-label="Join Date">10/14/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user70@mail.com</td><td data-label="Join Date">11/15/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user71@mail.com</td><td data-label="Join Date">12/16/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user72@mail.com</td><td data-label="Join Date">1/17/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user73@mail.com</td><td data-label="Join Date">2/18/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user74@mail.com</td><td data-label="Join Date">3/19/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user75@mail.com</td><td data-label="Join Date">4/20/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user76@mail.com</td><td data-label="Join Date">5/21/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user77@mail.com</td><td data-label="Join Date">6/22/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user78@mail.com</td><td data-label="Join Date">7/23/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user79@mail.com</td><td data-label="Join Date">8/24/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user80@mail.com</td><td data-label="Join Date">9/25/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user81@mail.com</td><td data-label="Join Date">10/26/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user82@mail.com</td><td data-label="Join Date">11/27/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user83@mail.com</td><td data-label="Join Date">12/28/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user84@mail.com</td><td data-label="Join Date">1/1/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user85@mail.com</td><td data-label="Join Date">2/2/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user86@mail.com</td><td data-label="Join Date">3/3/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user87@mail.com</td><td data-label="Join Date">4/4/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user88@mail.com</td><td data-label="Join Date">5/5/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user89@mail.com</td><td data-label="Join Date">6/6/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user90@mail.com</td><td data-label="Join Date">7/7/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user91@mail.com</td><td data-label="Join Date">8/8/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user92@mail.com</td><td data-label="Join Date">9/9/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user93@mail.com</td><td data-label="Join Date">10/10/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user94@mail.com</td><td data-label="Join Date">11/11/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user95@mail.com</td><td data-label="Join Date">12/12/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user96@mail.com</td><td data-label="Join Date">1/13/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user97@mail.com</td><td data-label="Join Date">2/14/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user98@mail.com</td><td data-label="Join Date">3/15/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user99@mail.com</td><td data-label="Join Date">4/16/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user100@mail.com</td><td data-label="Join Date">5/17/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user101@mail.com</td><td data-label="Join Date">6/18/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user102@mail.com</td><td data-label="Join Date">7/19/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user103@mail.com</td><td data-label="Join Date">8/20/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user104@mail.com</td><td data-label="Join Date">9/21/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user105@mail.com</td><td data-label="Join Date">10/22/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user106@mail.com</td><td data-label="Join Date">11/23/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user107@mail.com</td><td data-label="Join Date">12/24/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user108@mail.com</td><td data-label="Join Date">1/25/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user109@mail.com</td><td data-label="Join Date">2/26/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user110@mail.com</td><td data-label="Join Date">3/27/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user111@mail.com</td><td data-label="Join Date">4/28/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user112@mail.com</td><td data-label="Join Date">5/1/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user113@mail.com</td><td data-label="Join Date">6/2/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user114@mail.com</td><td data-label="Join Date">7/3/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Vikram Sharma</td><td data-label="Email">user115@mail.com</td><td data-label="Join Date">8/4/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Priya Desai</td><td data-label="Email">user116@mail.com</td><td data-label="Join Date">9/5/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Rajesh Kumar</td><td data-label="Email">user117@mail.com</td><td data-label="Join Date">10/6/2023</td><td data-label="Properties">1</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Anil Kapoor</td><td data-label="Email">user118@mail.com</td><td data-label="Join Date">11/7/2023</td><td data-label="Properties">2</td><td data-label="Status"><span class="tag-success">Active</span></td></tr><tr><td data-label="Name">Sunita Williams</td><td data-label="Email">user119@mail.com</td><td data-label="Join Date">12/8/2023</td><td data-label="Properties">3</td><td data-label="Status"><span class="tag-success">Active</span></td></tr></tbody>
+    </table>
+  </div>
+
+</div>
+  </div>
+</div>
+<script src="../assets/js/main.js"></script>
+<script>
+  const rowsPerPage = 12;
+  const table = document.querySelector('.data-table-container table');
+  if (table) {
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    
+    const paginationControls = document.createElement('div');
+    paginationControls.className = 'pagination-container';
+    table.parentElement.after(paginationControls);
+
+    let currentPage = 1;
+    const totalPages = Math.min(2, Math.ceil(rows.length / rowsPerPage));
+
+    function displayRows(scroll = false) {
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      
+      rows.forEach((row, index) => {
+        row.style.display = (index >= start && index < end) ? '' : 'none';
+      });
+      renderControls();
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderControls() {
+      paginationControls.innerHTML = '';
+      if (totalPages <= 1) return;
+      
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'page-btn';
+      prevBtn.innerText = 'Prev';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; displayRows(true); } };
+      paginationControls.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+        pageBtn.innerText = i;
+        pageBtn.onclick = () => { currentPage = i; displayRows(true); };
+        paginationControls.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'page-btn';
+      nextBtn.innerText = 'Next';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; displayRows(true); } };
+      paginationControls.appendChild(nextBtn);
+    }
+
+    displayRows();
+  }
+</script>
+
+<script>
+  // Hamburger Sidebar toggle for mobile
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('dash-menu-toggle');
+    const sidebar = document.querySelector('.dashboard-sidebar');
+    if (toggleBtn && sidebar) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('active');
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('active');
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
+
